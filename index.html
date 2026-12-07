@@ -18,7 +18,7 @@
   --bg:#f3f4f6; --surface:#ffffff; --sunk:#f6f7f9; --ink:#151922; --muted:#5b6372; --line:#dde1e8;
   --focus:#2d55c8; --warn:#8a5a00; --warn-soft:#fbf1dc; --note:#eef1f7; --pro:#1f7a4d; --con:#b23a2e;
   --c-attal:#d29c00; --c-glucksmann:#d02f78; --c-lepen:#1f2f78; --c-melenchon:#dd4f36;
-  --c-philippe:#1590c6; --c-retailleau:#0f7d7a; --c-roussel:#a8102b; --c-tondelier:#2c9447; --c-villepin:#8a5a2b;
+  --c-philippe:#1590c6; --c-retailleau:#0f7d7a; --c-roussel:#a8102b; --c-tondelier:#2c9447; --c-villepin:#8a5a2b; --c-lisnard:#6a4fc0; --c-zemmour:#4a5a70;
   --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
   --body:"Source Serif 4",Georgia,"Times New Roman",serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
@@ -28,12 +28,12 @@
   --bg:#0f1218; --surface:#171b23; --sunk:#1c212b; --ink:#e8ebf1; --muted:#9aa3b2; --line:#2a303c;
   --focus:#8aa8ff; --warn:#f0c46a; --warn-soft:#2e2615; --note:#1d2433; --pro:#5fcf93; --con:#f08070;
   --c-attal:#f0c23a; --c-glucksmann:#f069a6; --c-lepen:#7489e4; --c-melenchon:#f47c63;
-  --c-philippe:#5cbfeb; --c-retailleau:#45c2bb; --c-roussel:#ec5767; --c-tondelier:#5ec77b; --c-villepin:#d39a5c; color-scheme:dark}}
+  --c-philippe:#5cbfeb; --c-retailleau:#45c2bb; --c-roussel:#ec5767; --c-tondelier:#5ec77b; --c-villepin:#d39a5c; --c-lisnard:#a88ef2; --c-zemmour:#9fb1c9; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0f1218; --surface:#171b23; --sunk:#1c212b; --ink:#e8ebf1; --muted:#9aa3b2; --line:#2a303c;
   --focus:#8aa8ff; --warn:#f0c46a; --warn-soft:#2e2615; --note:#1d2433; --pro:#5fcf93; --con:#f08070;
   --c-attal:#f0c23a; --c-glucksmann:#f069a6; --c-lepen:#7489e4; --c-melenchon:#f47c63;
-  --c-philippe:#5cbfeb; --c-retailleau:#45c2bb; --c-roussel:#ec5767; --c-tondelier:#5ec77b; --c-villepin:#d39a5c; color-scheme:dark}
+  --c-philippe:#5cbfeb; --c-retailleau:#45c2bb; --c-roussel:#ec5767; --c-tondelier:#5ec77b; --c-villepin:#d39a5c; --c-lisnard:#a88ef2; --c-zemmour:#9fb1c9; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;margin:0;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
@@ -256,7 +256,7 @@ footer p{margin:0 0 6px;max-width:64ch}
 
 <div id="app"></div>
 <footer class="wrap">
-  <p>Mis à jour le 24 novembre 2026 · « Programme 2022 » : mesure d'un ancien programme pas encore remplacé.</p>
+  <p>Mis à jour le 7 décembre 2026 · « Programme 2022 » : mesure d'un ancien programme pas encore remplacé.</p>
 </footer>
 
 <script>
@@ -335,28 +335,62 @@ const S={
   glw:["WikiGlucksmann, programme par thème (compilation non officielle, nov. 2026)","https://www.wikiglucksmann.fr/programme.html"],
   glr:["R. Glucksmann, livret « Révolution écologique » (9 nov. 2026)","https://www.wikiglucksmann.fr/p.php?d=revolution-ecologique&p=9"],
   glpsc:["R. Glucksmann, plan de sortie de crise (22 oct. 2026)","https://www.wikiglucksmann.fr/docs/glucks2027-plan-sortie-de-crise-2026-10-22.pdf"],
+  ne:["Nouvelle Énergie, « Réussir une nouvelle ambition française »", "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/"],
+  nemd:["Nouvelle Énergie, « Être maître de notre destin »", "https://www.unenouvelleenergie.fr/notre-programme/etre-maitre-de-notre-destin/"],
+  nerc:["Nouvelle Énergie, « Générer un renouveau civique »", "https://www.unenouvelleenergie.fr/notre-programme/generer-un-renouveau-civique/"],
+  neimm:["Nouvelle Énergie, programme Immigration", "https://www.unenouvelleenergie.fr/notre-programme/immigration/"],
+  nesec:["Nouvelle Énergie, programme Sécurité", "https://www.unenouvelleenergie.fr/notre-programme/securite/"],
+  nesan:["Nouvelle Énergie, programme Santé", "https://www.unenouvelleenergie.fr/notre-programme/sante/"],
+  needu:["Nouvelle Énergie, programme Éducation", "https://www.unenouvelleenergie.fr/notre-programme/education/"],
+  neq:["Nouvelle Énergie, le programme est-il chiffré ? (27 nov. 2026)", "https://www.unenouvelleenergie.fr/questions/le-programme-de-david-lisnard-est-il-chiffre/"],
+  nesal:["Nouvelle Énergie, salaires et cotisations (27 nov. 2026)", "https://www.unenouvelleenergie.fr/questions/comment-david-lisnard-veut-il-augmenter-les-salaires-sans-augmenter-le-cout-du-travail/"],
+  neret:["Nouvelle Énergie, l'âge de départ défendu par D. Lisnard (27 nov. 2026)", "https://www.unenouvelleenergie.fr/questions/quel-age-de-depart-a-la-retraite-david-lisnard-defend-il/"],
+  neue:["Nouvelle Énergie, D. Lisnard et l'Union européenne (27 nov. 2026)", "https://www.unenouvelleenergie.fr/questions/que-pense-david-lisnard-de-l-union-europeenne/"],
+  nesucc:["Nouvelle Énergie, droits de succession (27 nov. 2026)", "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-supprimer-les-droits-de-succession/"],
+  nearm:["Nouvelle Énergie, renforcer l'armée (27 nov. 2026)", "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-renforcer-l-armee/"],
+  neukr:["Nouvelle Énergie, D. Lisnard et la guerre en Ukraine (27 nov. 2026)", "https://www.unenouvelleenergie.fr/questions/quelle-est-la-position-de-david-lisnard-sur-la-guerre-en-ukraine/"],
+  ne35:["Nouvelle Énergie, assouplir les 35 heures (27 nov. 2026)", "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-assouplir-les-35-heures/"],
+  necarb:["Nouvelle Énergie, le prix du carburant (16 oct. 2026)", "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-faire-baisser-le-prix-du-carburant/"],
+  nealloc:["Nouvelle Énergie, une allocation unique (27 nov. 2026)", "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-regrouper-les-aides-sociales-en-une-allocation-unique/"],
+  neclim:["Nouvelle Énergie, D. Lisnard et le réchauffement climatique (16 oct. 2026)", "https://www.unenouvelleenergie.fr/questions/que-pense-david-lisnard-du-rechauffement-climatique/"],
+  neref:["Nouvelle Énergie, les référendums (16 oct. 2026)", "https://www.unenouvelleenergie.fr/questions/quel-candidat-propose-des-referendums/"],
+  lsfi:["Franceinfo, sondage Ifop du 1er décembre 2026", "https://www.franceinfo.fr/elections/un-premier-sondage-donne-david-lisnard-au-second-tour-de-l-election-presidentielle-s-il-est-le-candidat-unique-de-la-droite-et-du-centre_8310714.html"],
+  zvar:["Var Actu, meeting de Toulon (21 nov. 2026)", "https://www.varactu.fr/eric-zemmour-a-toulon-les-annonces-a-retenir-de-son-premier-meeting-pour-2027/"],
+  zf3:["France 3 Provence-Alpes, meeting de Toulon (21 nov. 2026)", "https://france3-regions.franceinfo.fr/provence-alpes-cote-d-azur/var/toulon/candidat-de-la-liberte-attaques-contre-l-arcom-eric-zemmour-en-difficulte-dans-les-sondages-lance-sa-campagne-a-toulon-3453951.html"],
+  zqz:["Quartz (AFP), Zemmour promet de supprimer l'Arcom", "https://fr.qz.com/eric-zemmour-promet-supprimer-arcom-premier-meeting-toulon-112126"],
+  zent:["Entrevue, déclaration sur TF1 (10 nov. 2026)", "https://entrevue.fr/politique/presidentielle-2027-eric-zemmour-officialise-sa-candidature-sur-tf1/"],
+  zmw:["Média Web, premières propositions d'É. Zemmour (nov. 2026)", "https://media-web.fr/presidentielle-2027-eric-zemmour-officialise-sa-candidature-et-devoile-ses-premieres-propositions/"],
+  zqv:["Qui voter 2027, positions d'É. Zemmour (compilation non officielle)", "https://quivoter2027.com/candidats/zemmour"],
+  wzpos:["Wikipédia, les propositions d'É. Zemmour en 2022", "https://fr.wikipedia.org/wiki/%C3%89ric_Zemmour#Propositions_dans_le_cadre_de_sa_campagne_%C3%A9lectorale"],
+  retia:["LCP, le débat présidentiel sur l'IA (4 déc. 2026)", "https://lcp.fr/actualites/intelligence-artificielle-fonction-publique-modele-social-europe-ce-qu-il-faut-retenir"],
+  tdfi:["Franceinfo, l'accord Écologistes-LFI (30 nov. 2026)", "https://www.franceinfo.fr/elections/marine-tondelier-annonce-que-les-ecologistes-ont-conclu-un-accord-avec-lfi-et-souhaite-faire-campagne-pour-que-jean-luc-melenchon-gagne-l-election-presidentielle_8307546.html"],
+  tdrep:["Reporterre, l'accord de coalition Écologistes-LFI", "https://reporterre.net/Marine-Tondelier-annonce-un-accord-de-coalition-entre-Les-Ecologistes-et-LFI"],
+  wpfr:["Wikipédia, élection présidentielle française de 2027", "https://fr.wikipedia.org/wiki/%C3%89lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"],
   ps:["Public Sénat, retraites des candidats","https://www.publicsenat.fr/actualites/politique/reculer-ou-avancer-lage-legal-avec-ou-sans-capitalisation-ce-que-proposent-les-principaux-candidats-a-lelection-presidentielle-sur-les-retraites"]
 };
 const CANDS=[
   {id:"attal",name:"Gabriel Attal",party:"Renaissance"},
   {id:"glucksmann",name:"Raphaël Glucksmann",party:"Place publique et PS · désigné par la primaire le 11 octobre"},
   {id:"lepen",name:"Marine Le Pen",party:"Rassemblement national"},
+  {id:"lisnard",name:"David Lisnard",party:"Nouvelle Énergie"},
   {id:"melenchon",name:"Jean-Luc Mélenchon",party:"La France insoumise"},
   {id:"philippe",name:"Édouard Philippe",party:"Horizons"},
   {id:"retailleau",name:"Bruno Retailleau",party:"Les Républicains"},
   {id:"roussel",name:"Fabien Roussel",party:"Parti communiste français"},
-  {id:"tondelier",name:"Marine Tondelier",party:"Les Écologistes"},
-  {id:"villepin",name:"Dominique de Villepin",party:"La France humaniste"}
+  {id:"tondelier",name:"Marine Tondelier",party:"Les Écologistes · propose de se retirer pour Mélenchon (vote du 10 au 13 décembre)"},
+  {id:"villepin",name:"Dominique de Villepin",party:"La France humaniste"},
+  {id:"zemmour",name:"Éric Zemmour",party:"Reconquête"}
 ];
 // Point d'étape affiché sur l'accueil : [titre, texte, sources]
-const MAJ="24 novembre 2026";
+const MAJ="7 décembre 2026";
 const CAMP=[
-["Le Pen peut se présenter, sous réserve","Inéligibilité réduite en appel le 7 juillet 2026. Son pourvoi suspend la peine ; la Cour de cassation tranche au plus tard début avril 2027. Sinon, Jordan Bardella.",["lpa","lpcdj","lpfi"]],
-["Droite et centre : la primaire divise","Attal la veut avec Retailleau et Lisnard ; Philippe refuse d'y participer.",["atpr"]],
-["Gauche : Tondelier tend la main à Mélenchon","Coalition proposée le 18 novembre ; vote des adhérents écologistes du 10 au 13 décembre. Glucksmann s'y oppose.",["tdpm","tdof"]],
-["Programmes publiés à gauche","LFI a publié la nouvelle édition de L'Avenir en commun (SMIC à 1 700 €, sortie du nucléaire d'ici 2060) ; Glucksmann publie le sien par livrets depuis le 9 novembre (200 Md€ pour l'énergie, SMIC à 1 700 €).",["lfi26","glr"]],
-["Deux nouveaux candidats","Bruno Retailleau (LR) et Dominique de Villepin, déclaré le 20 novembre avec 258 propositions.",["vfi","retes"]],
-["Sondages de mi-novembre","Le Pen en tête avec environ un tiers des voix, Mélenchon deuxième (17 à 19 %), puis Philippe et Glucksmann.",["sond"]]
+["Lisnard, la surprise de début décembre", "Un sondage Ifop publié le 1er décembre le place pour la première fois au second tour (22 %), mais seulement s'il était le seul candidat de la droite et du centre. Dans les autres sondages, il est autour de 16 %, juste derrière Mélenchon.", ["lsfi", "sond"]],
+["Gauche : accord entre les Écologistes et LFI", "Annoncé le 30 novembre : Marine Tondelier retirerait sa candidature pour soutenir Mélenchon, en échange d'un programme commun et de 95 circonscriptions aux législatives. Les adhérents écologistes votent du 10 au 13 décembre.", ["tdfi", "tdrep"]],
+["Le Pen peut se présenter", "Sa peine d'inéligibilité ferme, réduite en appel le 7 juillet 2026, a fini de s'exécuter fin juin 2026. La Cour de cassation doit encore examiner son pourvoi, au plus tard début avril 2027.", ["lpa", "lpcdj", "wpfr"]],
+["Droite et centre : toujours pas de primaire", "Lisnard et Zemmour réclament une primaire de toute la droite. Attal refuse d'y participer si Zemmour en est, et Philippe refuse toute primaire.", ["atpr", "zf3"]],
+["Nouveaux candidats", "Éric Zemmour, candidat depuis septembre, a lancé sa campagne à Toulon le 21 novembre. Dominique de Villepin s'est déclaré le 20 novembre. François Ruffin a retiré sa candidature le 21 novembre.", ["zf3", "vfi", "wpfr"]],
+["Programmes publiés à gauche", "LFI a publié la nouvelle édition de L'Avenir en commun (SMIC à 1 700 €, sortie du nucléaire d'ici 2060) ; Glucksmann publie le sien par livrets depuis le 9 novembre (200 Md€ pour l'énergie, SMIC à 1 700 €).", ["lfi26", "glr"]],
+["Sondages de début décembre", "Le Pen autour de 31 à 33 %, Mélenchon 17 à 18 %, Lisnard 16 à 18 %, Glucksmann autour de 10 %, Philippe 6 à 8 %, Zemmour 4 à 5 %.", ["sond"]]
 ];
 // [titre, explication, sources, étiquette, contexte « aujourd'hui »]
 const LINK={
@@ -366,6 +400,7 @@ const LINK={
 "Plan d'investissement de 200 Md€":"investissement","Un fonds d'avenir de 500 Md€":"investissement","Déficit à zéro en dix ans":"investissement","Déficit ramené à 2 %":"investissement",
 "350 députés et 200 sénateurs":"senat",
 "Passer à la 6e République":"constituante","Une « Première République écologique »":"constituante","Le référendum d'initiative citoyenne":"ric","Élargir le référendum":"ric","Des référendums réguliers":"ric","RIC et proportionnelle":"ric","Référendums d'initiative citoyenne":"ric","Une journée référendaire chaque année":"ric",
+"Un vrai référendum d'initiative populaire":"ric","Capitalisation : environ 40 % des retraites":"retraite","64 ans en 2022, à préciser pour 2027":"retraite","Cotiser moins pour gagner plus":"salaire","Supprimer la CSG des actifs":"salaire","Temps de travail fixé dans l'entreprise":"temps","Supprimer les droits de succession en ligne directe":"heritage","Supprimer les droits de succession":"heritage","Primauté des lois françaises":"desobeissance","Quitter le commandement intégré de l'OTAN":"otan",
 "Proportionnelle aux législatives":"proportionnelle","Proportionnelle intégrale":"proportionnelle",
 "Supprimer l'âge légal de départ":"retraite","Points et « Fonds France »":"retraite","Un fonds de capitalisation obligatoire":"retraite","Une réforme par référendum en 2028":"retraite","Ajouter un pilier de capitalisation":"retraite","Capitalisation : 10 à 15 % des pensions":"retraite","Âge légal porté à 65 ans":"retraite","Retraite à 60 ans avec 40 annuités":"retraite","Revenir à 62 ans":"retraite","Retour immédiat à 62 ans":"retraite","Un pilier de capitalisation annoncé":"retraite","Départs anticipés selon la pénibilité":"retraite","Supprimer la décote":"retraite","Retraite à 60 ans à taux plein":"retraite",
 "35 heures réelles, puis 32 heures":"temps","Semaine de 32 heures":"temps","Sortir des 35 heures":"temps","32 heures dans les métiers pénibles":"temps","Semaine de quatre jours encouragée":"temps",
@@ -416,7 +451,13 @@ retailleau:[
 ["Réforme des retraites : détails à confirmer", "Il annonce une réforme de fond, mais son programme complet n'est pas publié et les comptes rendus divergent. Selon certains, l'âge du taux plein passerait à 65 ans avec une part de capitalisation ; selon d'autres, on pourrait partir dès 63 ans avec un taux plein garanti à 65 ans. Cette fiche sera précisée quand le texte officiel paraîtra.", ["retes", "retmv"]]],
 villepin:[
 ["Une réforme par référendum en 2028", "Il refuse d'imposer une réforme dès son élection. Il prévoit une conférence sociale avec syndicats et patronat, une convention citoyenne, un débat au Parlement, puis un référendum en 2028.", ["vprog", "vlcp"]],
-["Points et « Fonds France »", "Sur le fond, il propose un système par points, où chaque euro cotisé donne les mêmes droits, complété par une capitalisation publique. Un fonds public, le « Fonds France », alimenterait des livrets personnels de retraite avec les dividendes des autoroutes, reprises en gestion publique à la fin des concessions. C'est lui qui, Premier ministre, les avait privatisées en 2006.", ["vprog", "vlcp"]]]
+["Points et « Fonds France »", "Sur le fond, il propose un système par points, où chaque euro cotisé donne les mêmes droits, complété par une capitalisation publique. Un fonds public, le « Fonds France », alimenterait des livrets personnels de retraite avec les dividendes des autoroutes, reprises en gestion publique à la fin des concessions. C'est lui qui, Premier ministre, les avait privatisées en 2006.", ["vprog", "vlcp"]]],
+lisnard:[
+["Âge légal porté à 65 ans", "Pour Lisnard, porter l'âge légal à 65 ans est « un impératif national urgent », à faire avant toute autre réforme. Sans cela, dit son programme, il faudrait baisser les pensions. Sur BFMTV, le 22 novembre 2026, il a annoncé qu'il présenterait sa réforme complète en décembre ou en janvier.", ["ne", "neret"], "", "L'âge légal est bloqué à 62 ans et 9 mois depuis la suspension de la réforme de 2023."],
+["Capitalisation : environ 40 % des retraites", "Ensuite, en dehors d'un socle public, tous les régimes passeraient progressivement à la capitalisation : les cotisations obligatoires des salariés et des employeurs seraient placées dans un produit d'épargne que chacun choisirait. La bascule se ferait en environ huit tranches, jusqu'à 116 Md€ capitalisés, soit environ 40 % des retraites versées. Une partie de cette épargne pourrait servir à acheter sa résidence principale.", ["ne", "neret"]],
+["Un socle public et 1 000 € minimum", "Une pension minimale par répartition resterait versée à tous, sans condition, dès 65 ans, complétée par un minimum vieillesse de 1 000 € par mois. Une Agence centrale publique de retraite remplacerait toutes les caisses actuelles.", ["ne"], "", "Le minimum vieillesse est d'un peu plus de 1 000 € par mois pour une personne seule depuis 2025."]],
+zemmour:[
+["64 ans en 2022, à préciser pour 2027", "En 2022, il proposait de porter l'âge légal à 64 ans d'ici 2030 et d'allonger d'un an la durée de cotisation, en tenant compte des métiers pénibles. Il n'a pas encore présenté de réforme pour 2027.", ["wzpos"], "2022"]]
 }},
 travail:{label:"Travail & salaires",c:{
 attal:[
@@ -458,7 +499,14 @@ tondelier:[
 ["32 heures dans les métiers pénibles","Réduire le temps de travail à 32 heures pour les métiers pénibles, et indexer le point d'indice des fonctionnaires sur l'inflation.",["fvt","eco"]]],
 retailleau:[
 ["Sortir des 35 heures", "La durée légale de 35 heures par semaine serait remplacée par une référence annuelle de 1 623 heures, à négocier dans les entreprises. Les heures supplémentaires seraient totalement exonérées de cotisations sociales.", ["retmv", "retes"]],
-["Un revenu d'incitation à l'activité", "Le RSA, la prime d'activité et l'allocation de solidarité spécifique (versée aux chômeurs en fin de droits) seraient fusionnés en une seule aide, conçue pour que reprendre un travail rapporte toujours plus.", ["retmv"]]]
+["Un revenu d'incitation à l'activité", "Le RSA, la prime d'activité et l'allocation de solidarité spécifique (versée aux chômeurs en fin de droits) seraient fusionnés en une seule aide, conçue pour que reprendre un travail rapporte toujours plus.", ["retmv"]]],
+lisnard:[
+["Cotiser moins pour gagner plus", "Lisnard veut baisser fortement les cotisations des salariés et des employeurs, en finançant cette baisse par des économies sur les dépenses publiques. Il annonce environ 120 Md€ rendus en salaire net en fin de quinquennat, soit selon son calcul environ 250 € de plus par mois pour un salaire de 2 500 €.", ["nesal", "neq"]],
+["Un contrat de travail unique", "Les nouveaux emplois se feraient avec un contrat unique, qui fusionne CDI et CDD, avec des indemnités de licenciement qui augmentent avec l'ancienneté. Les charges des particuliers employeurs au niveau du SMIC seraient supprimées, et l'embauche d'une personne au RSA depuis plus de deux ans donnerait droit à des « charges négatives » : l'employeur recevrait de l'argent au lieu d'en payer.", ["ne"]],
+["Temps de travail fixé dans l'entreprise", "Un accord d'entreprise pourrait fixer une durée du travail différente des 35 heures, plus haute ou plus basse, avec un repos minimum de 11 heures par jour. Les heures supplémentaires seraient majorées de 10 % par défaut, sans cotisations patronales en plus.", ["ne35"], "", "Les heures supplémentaires sont majorées de 25 % pour les huit premières, sauf accord d'entreprise (10 % minimum)."],
+["Une allocation sociale unique", "Toutes les aides seraient regroupées en une allocation unique, plafonnée à une part du SMIC qui n'est pas encore fixée. Il s'engage à ce qu'un salarié à temps plein gagne au moins 500 € de plus que la personne la mieux aidée qui ne travaille pas.", ["nealloc"]]],
+zemmour:[
+["Supprimer la CSG des actifs", "Annoncé au meeting de Toulon le 21 novembre 2026 : supprimer la CSG sur les revenus du travail, ce qui augmenterait selon lui le salaire net d'environ 10 %. Il n'a pas encore dit comment remplacer ces recettes, qui se comptent en dizaines de milliards d'euros.", ["zvar", "zf3"], "", "La CSG prélevée sur les salaires est de 9,2 % et finance surtout l'assurance maladie et les allocations familiales."]]
 }},
 fiscalite:{label:"Fiscalité & économie",c:{
 attal:[
@@ -518,12 +566,22 @@ tondelier:[
 retailleau:[
 ["100 Md€ d'économies en cinq ans", "Il veut rompre avec un modèle qu'il juge trop centré sur l'État : environ 100 Md€ d'économies sur le quinquennat, ce qui suppose de ne pas remplacer une large part des fonctionnaires partant à la retraite. Le nombre de postes supprimés varie selon les estimations.", ["retes"]],
 ["40 Md€ rendus aux entreprises", "Baisse des impôts de production et des cotisations sociales, votée dans une loi de finances rectificative dès l'été 2027.", ["retes"]],
-["Pas de hausse d'impôt sur le patrimoine", "Ni ISF ni taxe Zucman : l'effort passerait par les dépenses, pas par les impôts.", ["retes"]]],
+["Pas de hausse d'impôt sur le patrimoine", "Ni ISF ni taxe Zucman : l'effort passerait par les dépenses, pas par les impôts.", ["retes"]],
+["150 000 fonctionnaires de moins grâce à l'IA", "Au débat du 4 décembre 2026 sur l'intelligence artificielle, il a proposé de supprimer 150 000 postes de fonctionnaires en s'appuyant sur l'IA pour les tâches administratives.", ["retia"]]],
 villepin:[
 ["Retour d'un impôt sur la fortune", "Un impôt unique sur le patrimoine, à partir de 2,2 M€ selon la presse, remplacerait l'IFI, qui ne taxe aujourd'hui que l'immobilier.", ["vlcp", "vvar"]],
 ["Une CSG universelle", "Plus de 200 Md€ de cotisations qui financent des prestations sans lien avec le salaire (famille, santé) basculeraient vers la CSG, prélevée sur tous les revenus. Le travail serait moins taxé, les revenus du capital et les pensions davantage. Il propose aussi de soumettre à la CSG la consommation d'intelligence artificielle des entreprises.", ["vlcp", "vprog"]],
 ["Fin des niches fiscales en cinq ans", "Suppression progressive des niches fiscales, ces réductions et crédits d'impôt ciblés, et un déficit maintenu sous 3 % du PIB.", ["vvar"]],
-["Autoroutes rendues à l'État", "Les autoroutes reviendraient en gestion publique à la fin des concessions, et leurs bénéfices financeraient l'épargne retraite.", ["vlcp", "vprog"]]]
+["Autoroutes rendues à l'État", "Les autoroutes reviendraient en gestion publique à la fin des concessions, et leurs bénéfices financeraient l'épargne retraite.", ["vlcp", "vprog"]]],
+lisnard:[
+["200 Md€ de dépenses en moins", "Il chiffre à 200 Md€ par an, en fin de quinquennat, les baisses de dépenses publiques qu'il dit avoir documentées, dont 80 Md€ dès la première année, avec un objectif de 300 Md€. 60 % iraient en hausse du salaire net, 20 % en baisse d'impôts pour les entreprises, le reste à la dette et à la modernisation de l'État. Il veut ramener la dépense publique vers le niveau des Pays-Bas.", ["neq", "nesal"], "", "La dépense publique représente environ 57 % de la richesse produite, contre environ 45 % aux Pays-Bas."],
+["Une règle d'or pour le budget", "Une règle inscrite dans les institutions interdirait le déficit pour les dépenses de fonctionnement, mais pas pour l'investissement, comme c'est déjà le cas pour les communes. Il veut aussi faire passer 450 000 fonctionnaires des bureaux au terrain.", ["nemd"]],
+["Impôts de production divisés par deux", "Supprimer la C3S et la CVAE, deux impôts payés par les entreprises sur leur chiffre d'affaires ou leur valeur ajoutée : 11,5 Md€, pour diviser par deux les impôts de production, de 2 % à 1 % du PIB. Il parle aujourd'hui de 40 Md€ rendus aux entreprises.", ["ne", "neq"]],
+["Supprimer les droits de succession en ligne directe", "Il veut « totalement libérer l'héritage » : plus de droits de succession entre parents et enfants (proposition du 10 novembre 2026), ni sur la transmission des entreprises.", ["nesucc"], "", "Chaque enfant peut aujourd'hui recevoir 100 000 € de chaque parent sans payer de droits."],
+["Carburant : 17 centimes de moins", "Pour baisser le prix à la pompe sans coût pour le budget, il propose de suspendre pendant six mois l'obligation des certificats d'économies d'énergie, un prélèvement caché sur les carburants qu'il évalue à 17 centimes par litre. Il refuse les chèques carburant financés par la dette.", ["necarb"]]],
+zemmour:[
+["Supprimer les droits de succession", "« Nous supprimerons les droits de succession », a-t-il promis à Toulon le 21 novembre 2026. En 2022, il s'opposait déjà au retour de l'ISF.", ["zf3", "wzpos"]],
+["Baisser les impôts de production", "En 2022, il proposait une forte baisse des impôts de production et de l'impôt sur les sociétés, plus de taxes sur les importations hors d'Europe et un haut-commissariat à la simplification administrative.", ["wzpos"], "2022"]]
 }},
 ecologie:{label:"Écologie & énergie",c:{
 attal:[
@@ -583,7 +641,11 @@ tondelier:[
 retailleau:[
 ["Nucléaire oui, éolien et solaire moins aidés", "Priorité au nucléaire, et réduction des subventions aux nouvelles installations éoliennes et solaires.", ["retmv"]]],
 villepin:[
-["Objectif neutralité carbone", "Il reprend l'objectif de neutralité carbone, sans détailler encore le calendrier ni les moyens dans les comptes rendus disponibles.", ["vvar"]]]
+["Objectif neutralité carbone", "Il reprend l'objectif de neutralité carbone, sans détailler encore le calendrier ni les moyens dans les comptes rendus disponibles.", ["vvar"]]],
+lisnard:[
+["Priorité au nucléaire", "Prolonger les réacteurs jusqu'à 60 ans, construire des EPR de nouvelle génération et des petits réacteurs. L'éolien et le solaire perdraient leurs prix garantis et leurs dérogations d'urbanisme ; l'argent économisé irait aux nouvelles technologies nucléaires.", ["nerc", "neclim"]],
+["Un principe de responsabilité", "Il reconnaît la part humaine du réchauffement et juge la lutte « vitale », mais par la croissance, le nucléaire et la recherche plutôt que par les interdits. Il veut retirer de la Constitution le principe de précaution et le remplacer par un « principe de responsabilité ».", ["neclim", "nerc"]],
+["Taxer la pollution à impôts constants", "Il accepte un prix du carbone selon le principe pollueur-payeur, à trois conditions : pas de hausse du total des impôts, redistribution aux perdants, et mêmes règles pour les produits importés.", ["nerc"]]]
 }},
 immigration:{label:"Immigration",c:{
 attal:[
@@ -630,7 +692,17 @@ retailleau:[
 ["Cinq ans de résidence avant certaines aides", "Certaines prestations sociales seraient réservées aux étrangers ayant cinq ans de résidence et de travail en France.", ["retmv"]]],
 villepin:[
 ["Une loi pluriannuelle sur l'immigration", "Une loi fixerait la politique migratoire sur plusieurs années, après consultation, avec une immigration choisie selon le mérite et la réciprocité avec les pays d'origine.", ["vprog", "vlcp"]],
-["Enregistrement biométrique des sans-papiers", "Enregistrement biométrique obligatoire des étrangers sans titre de séjour.", ["vprog"]]]
+["Enregistrement biométrique des sans-papiers", "Enregistrement biométrique obligatoire des étrangers sans titre de séjour.", ["vprog"]]],
+lisnard:[
+["Diviser par huit les titres de séjour", "Il veut délivrer huit fois moins de titres de séjour. L'immigration de travail passerait par des quotas limités aux métiers qui manquent de bras, et le regroupement familial serait soumis à des conditions de ressources et à des tests d'intégration. Un référendum validerait ce changement de politique.", ["neimm", "ne"]],
+["Fin de l'automaticité du droit du sol", "Un enfant né en France de parents étrangers ne deviendrait plus français automatiquement. Les aides non contributives, pour lesquelles on n'a pas cotisé, seraient réservées aux étrangers en situation régulière depuis au moins cinq ans (8 Md€ d'économies par an selon lui).", ["neimm", "neq"]],
+["Un bras de fer avec la CEDH", "Inscrire dans la Constitution la primauté du droit français en matière d'immigration, pour ne plus appliquer les décisions des cours européennes (CEDH, CJUE) jugées contraires à l'intérêt national, et sortir de la CEDH en dernier recours. Il veut aussi obtenir, comme le Danemark, une dérogation aux règles européennes sur l'asile.", ["neimm", "neue"]],
+["Supprimer l'AME", "Remplacer l'aide médicale d'État par une aide d'urgence (700 M€ d'économies), rétablir le délit de séjour irrégulier, porter la rétention jusqu'à 24 mois et revenir sur l'accord franco-algérien de 1968. Les demandes d'asile se feraient dans les consulats, à l'étranger.", ["neimm"], "", "La rétention administrative est limitée à 90 jours, 210 pour les cas liés au terrorisme."]],
+zemmour:[
+["Deux millions d'immigrés en moins", "Promis lors de sa déclaration sur TF1 le 10 novembre 2026 : deux millions d'immigrés en moins à la fin du quinquennat, en arrêtant les entrées et en organisant des départs, ce qu'il appelle la « remigration ».", ["zent", "zqv"]],
+["Un référendum sur l'immigration", "La politique migratoire serait soumise à référendum. Il défend la fin du regroupement familial et du droit du sol, et un droit d'asile réduit à quelques cas par an.", ["zqv", "wzpos"]],
+["Pas d'aides sociales pour les étrangers non européens", "Supprimer les aides non contributives, pour lesquelles on n'a pas cotisé, aux étrangers non européens, et expulser les étrangers au chômage depuis plus de six mois, même en situation régulière.", ["zmw", "wzpos"]],
+["Expulser les délinquants étrangers", "Renvoyer les étrangers condamnés dans leur pays, en coupant visas et aide au développement aux pays qui refusent de les reprendre.", ["wzpos", "zmw"]]]
 }},
 securite:{label:"Sécurité & justice",c:{
 attal:[
@@ -678,7 +750,14 @@ tondelier:[
 ["Contrôler la police autrement","L'IGPN (la « police des polices ») serait remplacée par un organisme indépendant rattaché à la Défenseure des droits, et le parquet rendu indépendant du gouvernement.",["eco"]],
 ["Loi contre les violences sexuelles","Une loi globale dotée de 3 Md€.",["eco"]]],
 retailleau:[
-["Rétablir les courtes peines", "Revenir sur la loi Belloubet de 2019, qui a interdit les peines de prison de moins d'un mois et poussé à aménager celles de moins d'un an.", ["retmv"]]]
+["Rétablir les courtes peines", "Revenir sur la loi Belloubet de 2019, qui a interdit les peines de prison de moins d'un mois et poussé à aménager celles de moins d'un an.", ["retmv"]]],
+lisnard:[
+["Peines planchers et fin des réductions automatiques", "Peines minimales pour les récidivistes, fin des réductions de peine automatiques et des aménagements décidés dès l'audience, une sanction même courte dès le premier délit. Le budget de la justice rattraperait la moyenne européenne, avec deux fois plus de procureurs.", ["nesec", "ne"]],
+["Majorité pénale à 16 ans", "Juger les mineurs de 16 ans comme des adultes, ne plus appliquer automatiquement l'« excuse de minorité » à partir de 13 ans, comparution immédiate dès 13 ans pour les faits graves et internats disciplinaires fermés.", ["nesec"]],
+["Polices municipales renforcées", "Les communes volontaires pourraient armer leur police municipale, qui aurait accès aux fichiers et des pouvoirs de police judiciaire. Les policiers nationaux passeraient au moins la moitié de leur temps sur le terrain, contre 37 % selon lui.", ["nesec", "ne"]],
+["Narcotrafic et islamisme", "Contre le narcotrafic : cellules anti-stupéfiants sous l'autorité du préfet et confiscations visibles. Contre l'islamisme : interdiction des Frères musulmans, contrôle des écoles hors contrat, expulsion des prêcheurs radicaux et interdiction du voile à l'université.", ["nesec"]]],
+zemmour:[
+["Peines planchers", "Peines minimales obligatoires et expulsion des délinquants étrangers.", ["zmw"]]]
 }},
 institutions:{label:"Institutions",c:{
 attal:[
@@ -722,7 +801,13 @@ retailleau:[
 villepin:[
 ["Vote à 16 ans et vote obligatoire", "Le droit de vote serait ouvert dès 16 ans, avec en contrepartie une obligation de voter.", ["vlcp", "vprog"]],
 ["Reconnaître le vote blanc", "Les votes blancs seraient comptés dans les résultats.", ["vlcp"]],
-["Des référendums réguliers", "Consulter régulièrement les Français par référendum.", ["vvar", "vfi"]]]
+["Des référendums réguliers", "Consulter régulièrement les Français par référendum.", ["vvar", "vfi"]]],
+lisnard:[
+["Un vrai référendum d'initiative populaire", "Il veut un référendum d'initiative populaire inspiré de la Suisse, et faire adopter par référendum les réformes bloquées au Parlement, sur l'immigration ou la baisse des cotisations par exemple.", ["neref"]],
+["Des Provinces à la place des départements et des régions", "Une quarantaine ou une cinquantaine de Provinces remplaceraient départements et régions, après un référendum constitutionnel. Elles reprendraient la plupart des services de l'État hors police, justice, armée et diplomatie (ARS, DREAL…), avec le pouvoir d'adapter localement l'application des lois.", ["nerc"]],
+["Des lois limitées aux grands principes", "La loi ne fixerait plus que les principes, le détail revenant au gouvernement et aux collectivités. Le Parlement aurait un domaine d'initiative réservé et un contrôle renforcé du gouvernement ; le président serait recentré sur les grandes décisions et les crises.", ["nemd"]]],
+zemmour:[
+["Supprimer l'Arcom", "Promis à Toulon : supprimer l'Arcom, l'autorité qui régule la télévision et la radio. En 2022, il voulait déjà privatiser France Télévisions et Radio France.", ["zqz", "wzpos"]]]
 }},
 europe:{label:"Europe & défense",c:{
 attal:[
@@ -773,7 +858,14 @@ retailleau:[
 villepin:[
 ["Défense à 3,5 % du PIB", "Garder la loi de programmation militaire et viser 3,5 % du PIB pour la défense, si la situation économique le permet.", ["vprog"]],
 ["Ukraine : soutien durable et adhésion progressive", "Pérenniser le soutien à l'Ukraine et organiser son rapprochement progressif avec l'Union européenne.", ["vprog"]],
-["Une Europe des trois cercles", "Une Union organisée en cercles d'intégration plus ou moins poussée, autour d'un noyau de pays qui iraient plus loin ensemble.", ["vlcp"]]]
+["Une Europe des trois cercles", "Une Union organisée en cercles d'intégration plus ou moins poussée, autour d'un noyau de pays qui iraient plus loin ensemble.", ["vlcp"]]],
+lisnard:[
+["Rester dans l'UE, mais la réformer", "Il refuse d'affaiblir l'Union. Il veut un traité qui donne plus de poids au Conseil européen et au Parlement face à la Commission et à la Cour de justice, et des coopérations sur des projets concrets (espace, énergie, médicaments). Il juge l'idée de « souveraineté européenne » contradictoire : seule la nation est souveraine.", ["nemd", "neue"]],
+["Plus de crédits pour l'armée", "Augmenter le budget de la défense pour pouvoir tenir un conflit intense plus de trois semaines, rattraper les 8 Md€ d'achats d'armes manquants et garder un avion de combat souverain. Il ne fixe pas d'objectif en pourcentage du PIB.", ["nearm"]],
+["Contrer la Russie", "Il décrit la Russie comme un empire « qui essaie d'envahir l'Ukraine » et juge que ses visées « doivent être contrées ». Il ne détaille pas d'aide supplémentaire à Kiev.", ["neukr"]]],
+zemmour:[
+["Primauté des lois françaises", "Rester dans l'Union et dans l'euro, mais faire primer toute nouvelle loi française sur le droit européen, bloquer tout nouveau transfert de compétences vers Bruxelles et sortir de la CEDH.", ["wzpos", "zqv"]],
+["Quitter le commandement intégré de l'OTAN", "En 2022, il voulait sortir du commandement intégré de l'OTAN, et s'opposait aux sanctions contre la Russie et aux livraisons d'armes à l'Ukraine.", ["wzpos"], "2022"]]
 }},
 sante:{label:"Santé, social & famille",c:{
 attal:[
@@ -812,7 +904,14 @@ tondelier:[
 ["Dépassements d'honoraires limités","À 50 % du tarif de la Sécu, et interdits pour la moitié des ménages les moins aisés.",["eco"]],
 ["Fin de vie","Adopter les lois sur le droit à mourir dans la dignité.",["eco"]],
 ["AAH revalorisée de 250 €","L'allocation aux adultes handicapés augmenterait de 250 € par mois.",["eco"]],
-["Alimentation saine","Produits ultra-transformés bannis des cantines, expérimentations de « Sécurité sociale de l'alimentation » et activité physique adaptée remboursée.",["eco"]]]
+["Alimentation saine","Produits ultra-transformés bannis des cantines, expérimentations de « Sécurité sociale de l'alimentation » et activité physique adaptée remboursée.",["eco"]]],
+lisnard:[
+["Supprimer les ARS", "Les agences régionales de santé seraient supprimées et leurs missions confiées aux préfets et aux élus ; les maires présideraient à nouveau les conseils d'administration des hôpitaux.", ["nesan"]],
+["Mieux rembourser dans les déserts médicaux", "Les actes seraient mieux remboursés dans les zones qui manquent de médecins que dans les zones bien dotées, sans obligation d'installation. Maisons de santé dans chaque canton, et accès direct aux infirmiers, kinés et pharmaciens.", ["nesan"]],
+["Doubler les étudiants en médecine", "Deux fois plus d'étudiants en médecine d'ici 2030, études simplifiées, exercice encadré dès la 5e année et ouverture de tous les lieux de stage, publics comme privés.", ["nesan"]],
+["Un « Airbus du médicament »", "Un groupement pharmaceutique européen pour acheter ensemble, garantir les prix et relocaliser la production de médicaments.", ["nesan"]]],
+zemmour:[
+["Rétablir les gardes obligatoires", "Obliger à nouveau les médecins généralistes à assurer des gardes le soir et le week-end.", ["wzpos"], "2022"]]
 }},
 education:{label:"Éducation & jeunesse",c:{
 attal:[
@@ -862,7 +961,13 @@ tondelier:[
 ["Remplacer Parcoursup","Une plateforme où l'on classe ses vœux, répartis par secteur, sans lettre de motivation ni mention du lycée d'origine.",["eco"]],
 ["Enseignants +15 % en cinq ans","Et +10 % dès la première année pour les personnels de recherche.",["eco"]],
 ["Garantie d'autonomie dès 18 ans","Un revenu pour les jeunes adultes fiscalement indépendants.",["eco"]],
-["150 000 logements étudiants","Sur le quinquennat, et rénovation des logements existants.",["eco"]]]
+["150 000 logements étudiants","Sur le quinquennat, et rénovation des logements existants.",["eco"]]],
+lisnard:[
+["Supprimer la carte scolaire", "Les familles choisiraient leur école, publique ou privée, grâce à un « chèque-éducation » équivalent au coût d'un élève. Les chefs d'établissement recruteraient leurs enseignants, géreraient leur budget et pourraient refuser les élèves qui perturbent les cours.", ["needu", "nerc"]],
+["Un certificat pour entrer au collège", "Un examen en fin de primaire conditionnerait l'entrée au collège, avec un accompagnement pour ceux qui échouent. Latin, grec et philosophie dès le primaire, comme à Cannes.", ["needu"]],
+["+20 % pour les enseignants", "Salaires augmentés de 20 % en cinq ans, en échange de plus de présence dans l'établissement, de formation continue et d'évaluations régulières. Les nouveaux enseignants seraient contractuels, recrutés sur concours national.", ["needu"]]],
+zemmour:[
+["Uniforme et autorité", "Uniforme à l'école, et suppression des allocations familiales aux parents qui ne sanctionnent pas un enfant perturbateur.", ["wzpos"], "2022"]]
 }}
 };
 
@@ -1065,11 +1170,13 @@ pos:{
   attal:{s:"Plus d'âge légal : seule la durée de cotisation compte.",m:["Supprimer l'âge légal de départ"]},
   philippe:{s:"65 ans et 45 années de cotisation, avec des exemptions pour environ un tiers des salariés.",m:["Âge légal porté à 65 ans"]},
   retailleau:{s:"Une réforme annoncée, mais l'âge proposé diffère selon les comptes rendus (63 ou 65 ans).",m:["Réforme des retraites : détails à confirmer"]},
-  villepin:{s:"Pas de réforme imposée : concertation, convention citoyenne, puis référendum en 2028.",m:["Une réforme par référendum en 2028"]}
+  villepin:{s:"Pas de réforme imposée : concertation, convention citoyenne, puis référendum en 2028.",m:["Une réforme par référendum en 2028"]},
+  lisnard:{s:"65 ans d'abord, puis une large part de capitalisation.",m:["Âge légal porté à 65 ans"]},
+  zemmour:{s:"64 ans dans son programme de 2022 ; pas encore précisé pour 2027.",m:["64 ans en 2022, à préciser pour 2027"]}
 },
 scale:{label:"Âge minimum de départ proposé",min:60,max:66,now:62.75,nowLabel:"Aujourd'hui : 62 ans et 9 mois",
-  pts:{melenchon:60,roussel:60,tondelier:62,lepen:62,glucksmann:62,philippe:65},
-  offLabel:"Pas d'âge unique",off:{attal:"Seule la durée de cotisation compte.",retailleau:"63 ou 65 ans selon les sources, à confirmer.",villepin:"Décidé par référendum en 2028."}},
+  pts:{melenchon:60,roussel:60,tondelier:62,lepen:62,glucksmann:62,philippe:65,lisnard:65},
+  offLabel:"Pas d'âge unique",off:{attal:"Seule la durée de cotisation compte.",retailleau:"63 ou 65 ans selon les sources, à confirmer.",villepin:"Décidé par référendum en 2028.",zemmour:"64 ans en 2022, pas encore précisé pour 2027."}},
 how:[
   ["Le système fonctionne par répartition : les cotisations prélevées sur les salaires d'aujourd'hui paient les pensions des retraités d'aujourd'hui. Il n'y a pas de cagnotte individuelle. L'équilibre dépend donc du nombre de cotisants par retraité, qui baisse avec le vieillissement de la population.",["cor26"]],
   "Deux règles décident du départ. L'âge légal est l'âge minimum pour partir. La durée de cotisation est le nombre de trimestres nécessaires pour toucher une pension complète, dite « à taux plein ». Partir sans tous ses trimestres fait perdre 1,25 % de pension par trimestre manquant (la décote) ; travailler plus longtemps en fait gagner autant (la surcote). À 67 ans, la décote disparaît dans tous les cas.",
@@ -1085,13 +1192,13 @@ world:[
 ],
 worldNote:["Comparer seulement l'âge légal est trompeur : la durée de cotisation, la décote et les départs anticipés changent beaucoup d'un pays à l'autre.",["tle","euro"]],
 appr:[
-  {t:"Âge légal et durée de cotisation",d:"Le système actuel : deux curseurs, qu'on peut régler séparément.",who:["melenchon","roussel","lepen","philippe"]},
+  {t:"Âge légal et durée de cotisation",d:"Le système actuel : deux curseurs, qu'on peut régler séparément.",who:["melenchon","roussel","lepen","philippe","lisnard"]},
   {t:"Âge modulé selon le métier",d:"On part plus tôt dans les métiers pénibles ou quand l'espérance de vie est plus courte.",who:["glucksmann","tondelier"]},
   {t:"Durée de cotisation seule",d:"Plus d'âge minimum. Qui a commencé tôt part tôt, qui a fait de longues études part plus tard. Décote et surcote font le reste.",who:["attal"]},
   {t:"Âge indexé sur l'espérance de vie",d:"L'âge monte automatiquement quand on vit plus longtemps, sans nouvelle loi. C'est le choix de l'Italie, du Danemark et de la Suède.",who:[]}
 ],
 pc:[
-  {t:"Reculer l'âge ou allonger la durée",who:["philippe","attal"],
+  {t:"Reculer l'âge ou allonger la durée",who:["philippe","attal","lisnard"],
    pro:[["Le COR prévoit un déficit qui se creuse avec le vieillissement. Travailler plus longtemps fait entrer plus de cotisations et réduit le nombre d'années de pension à payer.",["cor26"]],
         ["Reculer l'âge rapporte environ deux fois plus qu'allonger la durée, selon des simulations du Sénat citées par l'iFRAP : environ 50 Md€ pour un âge porté à 67 ans, contre moins de 25 Md€ pour 184 trimestres.",["ifrapage"]],
         ["La plupart des voisins européens sont déjà à 67 ans ou y vont.",["tle"]]],
@@ -1117,7 +1224,8 @@ pos:{
   attal:{s:"Un pilier de capitalisation, alimenté par l'intéressement des salariés, et 1 000 € versés par l'État à chaque naissance.",m:["Ajouter un pilier de capitalisation","1 000 € de l'État pour chaque enfant"]},
   philippe:{s:"Un pilier obligatoire et collectif, qui fournirait 10 à 15 % des pensions d'ici quinze ans.",m:["Capitalisation : 10 à 15 % des pensions"]},
   lepen:{s:"Un fonds obligatoire pour les actifs de 52 ans ou moins, financé par au moins 12 Md€ par an de cotisations patronales réaffectées.",m:["Un fonds de capitalisation obligatoire"]},
-  villepin:{s:"Une capitalisation publique, le « Fonds France », financée par les dividendes des autoroutes.",m:["Points et « Fonds France »"]}
+  villepin:{s:"Une capitalisation publique, le « Fonds France », financée par les dividendes des autoroutes.",m:["Points et « Fonds France »"]},
+  lisnard:{s:"Environ 40 % des retraites en capitalisation obligatoire, au-dessus d'un socle public versé à tous dès 65 ans.",m:["Capitalisation : environ 40 % des retraites", "Un socle public et 1 000 € minimum"]}
 },
 how:[
   "Dans la répartition, les cotisations de l'année paient les pensions de l'année. Dans la capitalisation, chacun, ou un fonds collectif, épargne et place cet argent ; la pension dépend de ce qui a été épargné et du rendement obtenu.",
@@ -1138,7 +1246,7 @@ appr:[
   {t:"Annoncée, pas encore détaillée",d:"Le principe est posé, mais ni la taille ni le fonctionnement.",who:["lepen"]}
 ],
 pc:[
-  {t:"Ajouter de la capitalisation",who:["attal","philippe","lepen"],
+  {t:"Ajouter de la capitalisation",who:["attal","philippe","lepen","lisnard"],
    pro:[["Sur longue période, les placements rapportent en général plus que la hausse des salaires, qui fait le « rendement » de la répartition.",["fip"]],
         ["Elle dépend moins du nombre de cotisants par retraité.",["fip"]],
         ["Un système mixte répartit les risques, la répartition ayant aussi les siens (démographie, décisions politiques), selon Bertrand Martinot, de l'Institut Montaigne.",["usn"]],
@@ -1161,7 +1269,8 @@ pos:{
   roussel:{s:"Une hausse générale des pensions.",m:["Hausse générale des pensions"]},
   glucksmann:{s:"Mieux compter les carrières hachées et la pénibilité, moins de régimes, et un pilotage confié aux syndicats et au patronat.",m:["Pensions dignes et régimes simplifiés","Un Haut Conseil de pilotage des retraites"]},
   philippe:{s:"Gestion confiée aux syndicats et au patronat, avec l'obligation de garder le régime à l'équilibre.",m:["Gestion confiée aux partenaires sociaux"]},
-  tondelier:{s:"Une conférence avec les partenaires sociaux pour ramener le régime à l'équilibre d'ici 2050.",m:["Une conférence travail-retraite"]}
+  tondelier:{s:"Une conférence avec les partenaires sociaux pour ramener le régime à l'équilibre d'ici 2050.",m:["Une conférence travail-retraite"]},
+  lisnard:{s:"Minimum vieillesse à 1 000 € et une seule caisse publique à la place des régimes actuels.",m:["Un socle public et 1 000 € minimum"]}
 },
 how:[
   "Dans le privé, la pension de base vaut au maximum la moitié du salaire moyen des 25 meilleures années, dans la limite d'un plafond. S'y ajoute une retraite complémentaire calculée en points (Agirc-Arrco). Les fonctionnaires touchent jusqu'à 75 % de leur traitement des six derniers mois, hors primes.",
@@ -1215,11 +1324,13 @@ pos:{
   tondelier:{s:"Salaire minimum à 2 000 € brut (environ 1 560 € net), et aides aux entreprises réservées à celles qui augmentent les salaires.",m:["Salaire minimum à 2 000 € brut","Exonérations conditionnées aux hausses de salaire"]},
   attal:{s:"Pas de coup de pouce au SMIC : baisser les cotisations payées par le salarié pour augmenter le net.",m:["Baisser les cotisations salariales"]},
   lepen:{s:"Les employeurs pourraient augmenter les salaires de 10 % sans payer de cotisations patronales sur la hausse.",m:["+10 % de salaire sans cotisations patronales"]},
-  philippe:{s:"Alléger les cotisations sur le travail, et ne plus en prélever sur deux heures travaillées en plus chaque semaine.",m:["Alléger le poids des cotisations sur le travail","Deux heures de plus sans cotisations"]}
+  philippe:{s:"Alléger les cotisations sur le travail, et ne plus en prélever sur deux heures travaillées en plus chaque semaine.",m:["Alléger le poids des cotisations sur le travail","Deux heures de plus sans cotisations"]},
+  lisnard:{s:"Baisser les cotisations pour rendre environ 250 € net par mois à un salaire de 2 500 €.",m:["Cotiser moins pour gagner plus"]},
+  zemmour:{s:"Supprimer la CSG sur les revenus du travail : environ 10 % de salaire net en plus selon lui.",m:["Supprimer la CSG des actifs"]}
 },
 scale:{label:"SMIC net mensuel proposé",min:1450,max:1750,step:50,unit:" €",now:1478,nowLabel:"Aujourd'hui : 1 478 € net",
   pts:{melenchon:1700,glucksmann:1700,tondelier:1560},
-  offLabel:"Plutôt des baisses de prélèvements",off:{attal:"Baisser les cotisations salariales.",lepen:"+10 % sans cotisations patronales.",philippe:"Moins de cotisations, deux heures de plus exonérées."}},
+  offLabel:"Plutôt des baisses de prélèvements",off:{attal:"Baisser les cotisations salariales.",lepen:"+10 % sans cotisations patronales.",philippe:"Moins de cotisations, deux heures de plus exonérées.",lisnard:"Baisser fortement les cotisations.",zemmour:"Supprimer la CSG des actifs."}},
 how:[
   ["Le SMIC est le salaire horaire minimum : 12,31 € brut depuis juin 2026, soit 1 867 € brut et 1 478 € net par mois pour 35 heures. Il est revalorisé chaque 1er janvier, et en cours d'année dès que les prix montent de plus de 2 %. Le gouvernement peut ajouter un « coup de pouce », ce qu'il n'a pas fait depuis 2012.",["smic"]],
   "Entre le coût pour l'employeur et le net du salarié, il y a les cotisations patronales, puis les cotisations salariales et la CSG. Elles financent la retraite, le chômage et l'assurance maladie. Près du SMIC, l'État exonère déjà l'employeur d'une grande partie de ses cotisations, pour un coût de plusieurs dizaines de milliards d'euros par an.",
@@ -1234,7 +1345,7 @@ world:[
 worldNote:["Comparer les montants est délicat : temps de travail, 13e mois et primes changent selon les pays.",["smiceu"]],
 appr:[
   {t:"Relever le SMIC",d:"La loi fixe un minimum plus haut ; l'employeur paie la hausse.",who:["melenchon","glucksmann","tondelier"]},
-  {t:"Baisser les prélèvements du salarié",d:"Le net augmente, le coût employeur ne change pas ; l'État ou un autre impôt compense.",who:["attal","glucksmann","philippe"]},
+  {t:"Baisser les prélèvements du salarié",d:"Le net augmente, le coût employeur ne change pas ; l'État ou un autre impôt compense.",who:["attal","glucksmann","philippe","lisnard","zemmour"]},
   {t:"Exonérer les hausses de salaire",d:"L'employeur qui augmente ne paie pas de cotisations sur la hausse.",who:["lepen","philippe"]},
   {t:"Conditionner les aides existantes",d:"Les exonérations ne sont plus automatiques : elles sont réservées aux entreprises qui augmentent les salaires.",who:["tondelier"]}
 ],
@@ -1246,7 +1357,7 @@ pc:[
    con:["Une hausse rapide pèse sur les petites entreprises et peut freiner l'embauche des moins qualifiés.",
         "Elle tasse les salaires : ceux juste au-dessus du SMIC se retrouvent au minimum.",
         "Elle rend plus coûteuses les exonérations de cotisations calculées en fonction du SMIC."]},
-  {t:"Baisser les cotisations pour augmenter le net",who:["attal","lepen","philippe"],
+  {t:"Baisser les cotisations pour augmenter le net",who:["attal","lepen","philippe","lisnard","zemmour"],
    pro:["Le salarié gagne plus sans que l'employeur paie davantage.",
         "Le travail coûte moins cher, ce qui peut aider l'emploi."],
    con:["Les cotisations financent la retraite et le chômage : chaque baisse doit être compensée par l'impôt ou la dette.",
@@ -1265,7 +1376,8 @@ pos:{
   tondelier:{s:"32 heures dans les métiers pénibles, et 5 jours de « congé climatique » par an.",m:["32 heures dans les métiers pénibles","Un « congé climatique » de 5 jours"]},
   attal:{s:"Supprimer le plafond d'heures supplémentaires et encourager la semaine de quatre jours, sans réduire le nombre d'heures.",m:["Supprimer le plafond d'heures supplémentaires","Semaine de quatre jours encouragée"]},
   philippe:{s:"Travailler deux heures de plus par semaine, sans cotisations sur ces heures.",m:["Deux heures de plus sans cotisations"]},
-  retailleau:{s:"Fin de la durée légale hebdomadaire, remplacée par 1 623 heures par an, et heures supplémentaires sans cotisations.",m:["Sortir des 35 heures"]}
+  retailleau:{s:"Fin de la durée légale hebdomadaire, remplacée par 1 623 heures par an, et heures supplémentaires sans cotisations.",m:["Sortir des 35 heures"]},
+  lisnard:{s:"La durée du travail fixée par accord d'entreprise, au-dessus ou en dessous de 35 heures ; heures supplémentaires majorées de 10 %.",m:["Temps de travail fixé dans l'entreprise"]}
 },
 how:[
   "La durée légale est de 35 heures par semaine depuis les lois Aubry (1998 et 2000). C'est le seuil des heures supplémentaires, pas un maximum : les salariés à temps complet travaillent en moyenne autour de 39 heures. Un salarié ne peut pas dépasser 48 heures par semaine, ni 220 heures supplémentaires par an sauf accord collectif.",
@@ -1281,7 +1393,7 @@ world:[
 appr:[
   {t:"Réduire la durée",d:"32 heures, d'abord dans les métiers pénibles, sans baisse de salaire.",who:["melenchon","roussel","tondelier"]},
   {t:"Plus de congés",d:"Une semaine de congés supplémentaire ou des jours liés au climat.",who:["melenchon","tondelier"]},
-  {t:"Travailler plus, gagner plus",d:"Faciliter et alléger les heures supplémentaires.",who:["attal","philippe"]},
+  {t:"Travailler plus, gagner plus",d:"Faciliter et alléger les heures supplémentaires.",who:["attal","philippe","lisnard"]},
   {t:"Réorganiser sans réduire",d:"Mêmes heures sur quatre jours au lieu de cinq.",who:["attal"]}
 ],
 pc:[
@@ -1292,7 +1404,7 @@ pc:[
    con:["À salaire égal, le coût horaire du travail augmente d'environ 9 %, ce qui pèse sur la compétitivité.",
         "Les petites entreprises peinent à réorganiser le travail et à recruter.",
         "Les effets des 35 heures sur l'emploi restent discutés par les économistes."]},
-  {t:"Faciliter les heures supplémentaires",who:["attal","philippe"],
+  {t:"Faciliter les heures supplémentaires",who:["attal","philippe","lisnard"],
    pro:["Ceux qui veulent gagner plus peuvent le faire.",
         ["Un salarié au SMIC gagnerait environ 1 000 € de plus par an avec deux heures exonérées, selon Édouard Philippe.",["phe"]]],
    con:["Les syndicats y voient un risque de pression sur les salariés et pour leur santé.",
@@ -1311,7 +1423,8 @@ pos:{
   glucksmann:{s:"Abroger les dernières réformes du chômage et généraliser « Territoires zéro chômeur ».",m:["Abroger la réforme de l'assurance chômage","Garantie à l'emploi"]},
   melenchon:{s:"Limiter CDD et intérim à 10 % des effectifs dans les PME et 5 % dans les grandes entreprises.",m:["Limiter les contrats précaires"]},
   roussel:{s:"Abroger les réformes du travail et du chômage, et supprimer les contrats précaires.",m:["Abroger les réformes du travail","Fin des contrats précaires"]},
-  lepen:{s:"Un chèque de 200 à 300 € par mois pour développer l'apprentissage.",m:["Chèque formation pour les apprentis"]}
+  lepen:{s:"Un chèque de 200 à 300 € par mois pour développer l'apprentissage.",m:["Chèque formation pour les apprentis"]},
+  lisnard:{s:"Un contrat unique qui fusionne CDI et CDD, et une allocation sociale unique.",m:["Un contrat de travail unique", "Une allocation sociale unique"]}
 },
 how:[
   ["L'assurance chômage, gérée par l'Unédic, est financée par les cotisations des employeurs. Pour être indemnisé, il faut avoir travaillé au moins six mois sur les deux dernières années. La durée maximale est de 18 mois avant 55 ans, et va jusqu'à 27 mois à partir de 57 ans.",["chomreg"]],
@@ -1359,7 +1472,9 @@ pos:{
   attal:{s:"Aucune hausse des droits de succession, donations facilitées.",m:["Pas de hausse des droits de succession"]},
   philippe:{s:"Aucun nouvel impôt pendant cinq ans.",m:["Pas de nouvel impôt pendant cinq ans"]},
   retailleau:{s:"Ni ISF ni taxe Zucman.",m:["Pas de hausse d'impôt sur le patrimoine"]},
-  villepin:{s:"Un impôt unique sur le patrimoine à la place de l'IFI, et la fin progressive des niches fiscales.",m:["Retour d'un impôt sur la fortune", "Fin des niches fiscales en cinq ans"]}
+  villepin:{s:"Un impôt unique sur le patrimoine à la place de l'IFI, et la fin progressive des niches fiscales.",m:["Retour d'un impôt sur la fortune", "Fin des niches fiscales en cinq ans"]},
+  lisnard:{s:"Supprimer les droits de succession entre parents et enfants.",m:["Supprimer les droits de succession en ligne directe"]},
+  zemmour:{s:"Supprimer les droits de succession, pas d'ISF.",m:["Supprimer les droits de succession"]}
 },
 how:[
   ["L'ISF taxait de 1989 à 2017 tout le patrimoine au-delà de 1,3 M€, de 0,5 % à 1,5 % par an. Depuis 2018, l'impôt sur la fortune immobilière (IFI) ne taxe plus que l'immobilier, pour garder en France les capitaux investis dans les entreprises.",["lfi"]],
@@ -1376,7 +1491,7 @@ appr:[
   {t:"Impôt annuel sur la fortune",d:"ISF, ISF climatique ou impôt plancher sur les très grandes fortunes.",who:["melenchon","tondelier","roussel"]},
   {t:"Taxer davantage les gros héritages",d:"Barème plus progressif ou plafond sur ce qu'on peut recevoir.",who:["melenchon","tondelier","glucksmann"]},
   {t:"Cibler la fortune financière",d:"Remplacer l'IFI par un impôt sur les placements.",who:["lepen"]},
-  {t:"Ne pas augmenter",d:"Stabilité fiscale, voire baisse des droits de succession.",who:["attal","philippe","lepen"]}
+  {t:"Ne pas augmenter",d:"Stabilité fiscale, voire baisse des droits de succession.",who:["attal","philippe","lepen","lisnard","zemmour"]}
 ],
 pc:[
   {t:"Taxer plus la fortune et l'héritage",who:["melenchon","tondelier","roussel","glucksmann"],
@@ -1400,7 +1515,8 @@ pos:{
   melenchon:{s:"106 Md€ de recettes nouvelles et 82 Md€ de dépenses nouvelles en 2027, soit environ 25 Md€ de baisse du déficit.",m:["Plan d'investissement de 200 Md€"]},
   roussel:{s:"Récupérer 80 à 100 Md€ de fraude fiscale et financer un fonds d'avenir de 500 Md€.",m:["80 à 100 Md€ de fraude à récupérer","Un fonds d'avenir de 500 Md€"]},
   retailleau:{s:"Environ 100 Md€ d'économies en cinq ans et 40 Md€ de baisses d'impôts pour les entreprises.",m:["100 Md€ d'économies en cinq ans", "40 Md€ rendus aux entreprises"]},
-  villepin:{s:"Déficit sous 3 % du PIB, financement de la protection sociale basculé vers la CSG.",m:["Fin des niches fiscales en cinq ans", "Une CSG universelle"]}
+  villepin:{s:"Déficit sous 3 % du PIB, financement de la protection sociale basculé vers la CSG.",m:["Fin des niches fiscales en cinq ans", "Une CSG universelle"]},
+  lisnard:{s:"200 Md€ de dépenses en moins par an en fin de quinquennat, dont 80 Md€ la première année, et une règle d'or.",m:["200 Md€ de dépenses en moins", "Une règle d'or pour le budget"]}
 },
 how:[
   ["Le déficit public a atteint 5,1 % du PIB en 2025 (152,5 Md€) et la dette 115,6 % du PIB, soit environ 3 460 Md€. Le gouvernement vise 5 % en 2026.",["insdef"]],
@@ -1414,12 +1530,12 @@ world:[
   ["Grèce","Après la crise de 2010, des coupes massives imposées par ses créanciers ont fait chuter le PIB d'environ un quart."]
 ],
 appr:[
-  {t:"Économies fortes, pas de hausse d'impôts",d:"Moins de fonctionnaires, prestations sociales gelées ou réduites.",who:["attal","philippe","lepen"]},
+  {t:"Économies fortes, pas de hausse d'impôts",d:"Moins de fonctionnaires, prestations sociales gelées ou réduites.",who:["attal","philippe","lepen","lisnard"]},
   {t:"Nouvelles recettes pour financer des dépenses",d:"Impôts sur les plus riches et les entreprises, lutte contre la fraude.",who:["melenchon","roussel"]},
-  {t:"Règle d'or dans la Constitution",d:"Interdire ou limiter les déficits par la loi fondamentale.",who:["attal","philippe","lepen"]}
+  {t:"Règle d'or dans la Constitution",d:"Interdire ou limiter les déficits par la loi fondamentale.",who:["attal","philippe","lepen","lisnard"]}
 ],
 pc:[
-  {t:"Réduire vite le déficit par les dépenses",who:["attal","philippe","lepen"],
+  {t:"Réduire vite le déficit par les dépenses",who:["attal","philippe","lepen","lisnard"],
    pro:["Les intérêts de la dette prennent une part croissante du budget, au détriment des autres dépenses.",
         "La France dépense plus que ses voisins (environ 57 % du PIB) pour des services jugés pas meilleurs.",
         "Des marchés inquiets feraient monter les taux d'emprunt."],
@@ -1444,7 +1560,8 @@ pos:{
   roussel:{s:"Carburant bloqué à 1,60 € le litre, électricité et gaz 30 % moins chers.",m:["Carburant bloqué à 1,60 € le litre","Électricité et gaz –30 %"]},
   tondelier:{s:"Encadrer les prix de l'énergie, du logement, de l'eau et de l'alimentation de qualité.",m:["Encadrer les prix des biens essentiels"]},
   lepen:{s:"TVA à 5,5 % sur l'énergie et les carburants, supprimée sur 100 produits essentiels ; péages 15 % moins chers.",m:["TVA à 5,5 % sur l'énergie","Péages –15 %, fin de la redevance"]},
-  glucksmann:{s:"Pas de baisse générale des taxes : un chèque énergie de 500 € ou 200 € pour 16 millions de familles, et des marges encadrées sur le carburant.",m:["Chèque énergie à 500 € plutôt que baisse des taxes"]}
+  glucksmann:{s:"Pas de baisse générale des taxes : un chèque énergie de 500 € ou 200 € pour 16 millions de familles, et des marges encadrées sur le carburant.",m:["Chèque énergie à 500 € plutôt que baisse des taxes"]},
+  lisnard:{s:"Suspendre six mois un prélèvement caché sur les carburants : 17 centimes de moins par litre.",m:["Carburant : 17 centimes de moins"]}
 },
 how:[
   "Bloquer un prix, c'est interdire de vendre au-dessus d'un plafond fixé par l'État. Une ordonnance de 1945 le permettait largement, jusqu'à la liberté des prix de 1986. Aujourd'hui, l'État peut encore bloquer des prix en cas de crise.",
@@ -1458,7 +1575,7 @@ world:[
 ],
 appr:[
   {t:"Bloquer ou encadrer les prix",d:"L'État fixe un plafond.",who:["melenchon","roussel","tondelier"]},
-  {t:"Baisser les taxes",d:"Moins de TVA ou d'accises sur l'énergie et les produits essentiels.",who:["lepen","melenchon","roussel"]},
+  {t:"Baisser les taxes",d:"Moins de TVA ou d'accises sur l'énergie et les produits essentiels.",who:["lepen","melenchon","roussel","lisnard"]},
   {t:"Aider les ménages ciblés",d:"Un chèque pour ceux qui en ont le plus besoin.",who:["glucksmann"]}
 ],
 pc:[
@@ -1469,7 +1586,7 @@ pc:[
    con:["Si le prix bloqué est sous le coût de production, les vendeurs cessent de vendre : risque de pénuries.",
         "Quand l'État compense, cela coûte cher.",
         "Les producteurs, surtout agricoles, peuvent être pris en étau."]},
-  {t:"Baisser les taxes ou cibler une aide",who:["lepen","glucksmann"],
+  {t:"Baisser les taxes ou cibler une aide",who:["lepen","glucksmann","lisnard"],
    pro:["Une baisse de TVA se répercute vite sur les prix.",
         ["Une aide ciblée coûte beaucoup moins cher : environ 4 Md€ pour le chèque énergie élargi, contre 29 Md€ pour une baisse générale des taxes sur les carburants, selon Raphaël Glucksmann.",["wg"]]],
    con:["Une baisse de taxe profite aussi aux gros consommateurs et aux plus aisés, et prive l'État de recettes.",
@@ -1492,7 +1609,8 @@ pos:{
   tondelier:{s:"Pas de nouveaux réacteurs ; la part du nucléaire baisserait au profit des renouvelables, sans calendrier chiffré.",m:["Sortie progressive du nucléaire"]},
   melenchon:{s:"Pas de nouveaux EPR, aucun réacteur au-delà de 60 ans, et 100 % de renouvelables au plus tard en 2060.",m:["Sortir du nucléaire"]},
   glucksmann:{s:"Prolonger les réacteurs existants et au moins doubler les renouvelables d'ici 2035, avec 200 Md€ d'argent public.",m:["200 Md€ pour l'énergie"]},
-  retailleau:{s:"Priorité au nucléaire, moins de subventions pour l'éolien et le solaire.",m:["Nucléaire oui, éolien et solaire moins aidés"]}
+  retailleau:{s:"Priorité au nucléaire, moins de subventions pour l'éolien et le solaire.",m:["Nucléaire oui, éolien et solaire moins aidés"]},
+  lisnard:{s:"Réacteurs prolongés jusqu'à 60 ans, nouveaux EPR et petits réacteurs ; éolien et solaire sans aides particulières.",m:["Priorité au nucléaire"]}
 },
 how:[
   ["En 2025, 95 % de l'électricité produite en France était bas-carbone. Le nucléaire a produit 373 TWh, soit environ les deux tiers ; les renouvelables (hydraulique, éolien, solaire) environ 27 %. La France a exporté un record de 92 TWh vers ses voisins.",["rte"]],
@@ -1511,7 +1629,7 @@ appr:[
   {t:"Sortir du nucléaire",d:"Renouvelables, stockage et baisse de la consommation.",who:["melenchon","tondelier"]}
 ],
 pc:[
-  {t:"Relancer le nucléaire",who:["attal","philippe","lepen","roussel"],
+  {t:"Relancer le nucléaire",who:["attal","philippe","lepen","roussel","lisnard"],
    pro:["Production pilotable, disponible jour et nuit, très peu émettrice de CO₂.",
         "Une filière industrielle française déjà en place, qui rend le pays moins dépendant des importations.",
         "Les réacteurs existants produisent une électricité peu chère une fois construits."],
@@ -1579,7 +1697,8 @@ pos:{
   roussel:{s:"140 Md€ par an pour le climat et transports publics gratuits.",m:["140 Md€ par an pour le climat","Transports publics gratuits"]},
   attal:{s:"Tripler le rythme de baisse des émissions, et réduire à moins de 30 % la part des fossiles en 2035.",m:["Tripler la baisse des émissions","Réduire les énergies fossiles","Voiture électrique d'occasion aidée"]},
   philippe:{s:"Concentrer l'effort sur les gros émetteurs (fret, bâtiment, industrie) et taxer le carbone importé.",m:["Cibler les gros émetteurs","Prix du carbone aux frontières","S'adapter aux canicules"]},
-  lepen:{s:"Supprimer le Fonds vert et le plan vélo, sauf pour les inondations et les feux de forêt.",m:["Supprimer le Fonds vert et le plan vélo"]}
+  lepen:{s:"Supprimer le Fonds vert et le plan vélo, sauf pour les inondations et les feux de forêt.",m:["Supprimer le Fonds vert et le plan vélo"]},
+  lisnard:{s:"Une lutte jugée vitale, mais par le nucléaire et l'innovation, sans « écologie punitive » ; fin du principe de précaution.",m:["Un principe de responsabilité"]}
 },
 how:[
   ["La France a émis environ 364 millions de tonnes de CO₂ équivalent en 2025, le plus bas niveau depuis 1990. Mais la baisse a ralenti : –1,5 % en 2025, après –6,8 % en 2023. Pour tenir l'objectif européen de 2030, il faudrait environ –5 % par an.",["citepa"]],
@@ -1594,7 +1713,7 @@ world:[
 appr:[
   {t:"Accélérer fortement",d:"Objectifs plus ambitieux que ceux de l'UE, gros plans d'investissement public.",who:["melenchon","tondelier","roussel","glucksmann"]},
   {t:"Suivre les objectifs européens",d:"Électrifier, rénover, cibler les grands émetteurs.",who:["attal","philippe"]},
-  {t:"Ralentir les contraintes",d:"Moins de normes et de dépenses de transition.",who:["lepen"]}
+  {t:"Ralentir les contraintes",d:"Moins de normes et de dépenses de transition.",who:["lepen","lisnard"]}
 ],
 pc:[
   {t:"Accélérer la transition",who:["melenchon","tondelier","roussel","glucksmann"],
@@ -1604,7 +1723,7 @@ pc:[
    con:["Des investissements massifs dans un budget déjà en déficit.",
         "Des mesures comme le 110 km/h ou la fin de grands projets touchent la vie quotidienne et l'activité locale.",
         "La France pèse environ 1 % des émissions mondiales."]},
-  {t:"Freiner les contraintes",who:["lepen"],
+  {t:"Freiner les contraintes",who:["lepen","lisnard"],
    pro:["Des normes rapides pèsent sur les ménages modestes et les agriculteurs.",
         "L'électricité française est déjà très décarbonée."],
    con:["Les objectifs européens s'imposent à la France, qui risque des sanctions.",
@@ -1643,7 +1762,9 @@ pos:{
   melenchon:{s:"Visas facilités, régularisation des travailleurs, étudiants et parents d'enfants scolarisés, carte de séjour de 10 ans.",m:["Régularisations et carte de 10 ans"]},
   roussel:{s:"Une politique d'accueil et des voies d'accès légales et sûres.",m:["Une politique d'accueil d'humanité"]},
   retailleau:{s:"Un référendum sur l'immigration et des quotas votés chaque année.",m:["Un référendum sur l'immigration", "Quotas migratoires votés"]},
-  villepin:{s:"Une loi pluriannuelle, préparée après consultation, avec une immigration choisie selon le mérite.",m:["Une loi pluriannuelle sur l'immigration"]}
+  villepin:{s:"Une loi pluriannuelle, préparée après consultation, avec une immigration choisie selon le mérite.",m:["Une loi pluriannuelle sur l'immigration"]},
+  lisnard:{s:"Huit fois moins de titres de séjour, des quotas de travail et un référendum.",m:["Diviser par huit les titres de séjour"]},
+  zemmour:{s:"Deux millions d'immigrés en moins en cinq ans, par l'arrêt des entrées et des départs organisés, et un référendum.",m:["Deux millions d'immigrés en moins", "Un référendum sur l'immigration"]}
 },
 how:[
   ["En 2025, la France a délivré environ 384 000 premiers titres de séjour, en hausse de 11 % (chiffre provisoire, révisé ensuite autour de 377 000). Les étudiants et les motifs familiaux en sont les deux premières sources, devant l'asile et le travail.",["fiimm","tsej"]],
@@ -1657,12 +1778,12 @@ world:[
   ["Allemagne","Ouverture à l'immigration de travail qualifiée depuis 2020 pour pallier le manque de main-d'œuvre, et durcissement sur l'asile depuis 2024."]
 ],
 appr:[
-  {t:"Réduire fortement",d:"Moins de titres, regroupement familial réduit ou supprimé.",who:["philippe","lepen","attal"]},
-  {t:"Choisir selon les besoins",d:"Quotas ou système à points pour l'immigration de travail.",who:["attal","philippe","glucksmann"]},
+  {t:"Réduire fortement",d:"Moins de titres, regroupement familial réduit ou supprimé.",who:["philippe","lepen","attal","lisnard","zemmour"]},
+  {t:"Choisir selon les besoins",d:"Quotas ou système à points pour l'immigration de travail.",who:["attal","philippe","glucksmann","lisnard"]},
   {t:"Ouvrir des voies légales",d:"Plus d'entrées légales pour réduire l'immigration irrégulière, régularisations.",who:["glucksmann","tondelier","melenchon","roussel"]}
 ],
 pc:[
-  {t:"Réduire l'immigration légale",who:["philippe","lepen","attal"],
+  {t:"Réduire l'immigration légale",who:["philippe","lepen","attal","lisnard","zemmour"],
    pro:["Les capacités d'accueil (logement, école, intégration) sont sous tension.",
         "Une immigration surtout familiale s'insère plus lentement dans l'emploi qu'une immigration de travail.",
         "Une majorité de Français souhaite moins d'immigration, selon les sondages."],
@@ -1686,7 +1807,9 @@ pos:{
   melenchon:{s:"Droit du sol dès la naissance, droit de vote des étrangers aux élections locales, maintien de l'AME.",m:["Droit du sol intégral","Droit de vote des étrangers aux élections locales","Garder l'aide médicale d'État"]},
   tondelier:{s:"Droit du sol garanti quelle que soit la situation des parents, et accès aux soins sans délai.",m:["Droit du sol garanti","Droits garantis aux exilés"]},
   glucksmann:{s:"Vote des étrangers non européens aux élections locales, et abrogation de la loi immigration de 2024.",m:["Vote à 16 ans","Abroger la loi immigration de 2024"]},
-  retailleau:{s:"Supprimer le droit du sol, et cinq ans de résidence avant certaines aides.",m:["Supprimer le droit du sol", "Cinq ans de résidence avant certaines aides"]}
+  retailleau:{s:"Supprimer le droit du sol, et cinq ans de résidence avant certaines aides.",m:["Supprimer le droit du sol", "Cinq ans de résidence avant certaines aides"]},
+  lisnard:{s:"Fin de l'automaticité du droit du sol, et cinq ans de résidence avant les aides non contributives.",m:["Fin de l'automaticité du droit du sol"]},
+  zemmour:{s:"Fin du droit du sol, et plus d'aides non contributives pour les étrangers non européens.",m:["Un référendum sur l'immigration", "Pas d'aides sociales pour les étrangers non européens"]}
 },
 how:[
   "Le droit du sol français n'est pas automatique à la naissance. Un enfant né en France de parents étrangers devient français à 18 ans s'il y a vécu au moins cinq ans depuis ses 11 ans ; il peut le demander plus tôt, dès 13 ans, sous conditions. Un enfant né en France d'un parent lui-même né en France est français dès la naissance (double droit du sol).",
@@ -1700,13 +1823,13 @@ world:[
   ["Royaume-Uni","Droit du sol supprimé en 1983 : il faut un parent britannique ou installé durablement."]
 ],
 appr:[
-  {t:"Supprimer le droit du sol",d:"La nationalité ne s'obtiendrait que par la filiation ou la naturalisation.",who:["lepen"]},
+  {t:"Supprimer le droit du sol",d:"La nationalité ne s'obtiendrait que par la filiation ou la naturalisation.",who:["lepen","zemmour"]},
   {t:"Étendre le droit du sol",d:"Tout enfant né en France serait français dès la naissance.",who:["melenchon","tondelier"]},
-  {t:"Préférence nationale",d:"Aides et logement social réservés en priorité aux Français.",who:["lepen"]},
+  {t:"Préférence nationale",d:"Aides et logement social réservés en priorité aux Français.",who:["lepen","zemmour"]},
   {t:"Plus de droits pour les résidents étrangers",d:"Vote aux élections locales, accès aux soins.",who:["melenchon","glucksmann","tondelier"]}
 ],
 pc:[
-  {t:"Supprimer le droit du sol et la priorité nationale",who:["lepen"],
+  {t:"Supprimer le droit du sol et la priorité nationale",who:["lepen","zemmour"],
    pro:["La nationalité serait un choix explicite (naturalisation), pas un automatisme.",
         "Les aides sociales iraient d'abord à ceux qui ont contribué le plus longtemps.",
         "Moins d'attractivité de la France pour l'immigration irrégulière."],
@@ -1732,7 +1855,9 @@ pos:{
   glucksmann:{s:"Remplacer Dublin par une répartition des demandeurs en Europe, et une force européenne de sauvetage en mer.",m:["Fin du système de Dublin","Sauvetage en mer européen"]},
   melenchon:{s:"Refuser le pacte européen sur la migration et l'asile, et fermer les centres de rétention.",m:["Refuser le pacte européen, fermer les CRA"]},
   tondelier:{s:"Remplacer Frontex par une agence de sauvetage, et mettre fin aux refoulements aux frontières.",m:["Remplacer Frontex","Fin des refoulements aux frontières"]},
-  villepin:{s:"Enregistrement biométrique obligatoire des étrangers sans titre de séjour.",m:["Enregistrement biométrique des sans-papiers"]}
+  villepin:{s:"Enregistrement biométrique obligatoire des étrangers sans titre de séjour.",m:["Enregistrement biométrique des sans-papiers"]},
+  lisnard:{s:"Asile demandé dans les consulats, rétention jusqu'à 24 mois, AME supprimée, fin de l'accord franco-algérien de 1968.",m:["Supprimer l'AME", "Un bras de fer avec la CEDH"]},
+  zemmour:{s:"Expulser les délinquants étrangers et réduire l'asile à quelques cas par an.",m:["Expulser les délinquants étrangers", "Un référendum sur l'immigration"]}
 },
 how:[
   ["L'asile protège ceux qui fuient des persécutions. La demande est examinée par l'OFPRA, puis en appel par la Cour nationale du droit d'asile. En 2025, la France a reçu environ 116 700 premières demandes et accordé une protection dans environ 63 600 cas en première instance.",["fiimm"]],
@@ -1746,13 +1871,13 @@ world:[
   ["Danemark, Pays-Bas","Ils défendent l'idée de « centres de retour » hors de l'UE, désormais permise par le droit européen."]
 ],
 appr:[
-  {t:"Asile hors du territoire",d:"Demandes déposées à l'étranger ou traitées dans des pays tiers.",who:["lepen","philippe"]},
-  {t:"Expulser plus et plus vite",d:"Expulsions systématiques, pression sur les pays d'origine.",who:["lepen","philippe","attal"]},
+  {t:"Asile hors du territoire",d:"Demandes déposées à l'étranger ou traitées dans des pays tiers.",who:["lepen","philippe","lisnard"]},
+  {t:"Expulser plus et plus vite",d:"Expulsions systématiques, pression sur les pays d'origine.",who:["lepen","philippe","attal","lisnard","zemmour"]},
   {t:"Partager l'accueil en Europe",d:"Répartir les demandeurs entre pays plutôt que le premier pays d'entrée.",who:["glucksmann","melenchon"]},
   {t:"Priorité aux droits et au sauvetage",d:"Fin des refoulements, sauvetage en mer, accueil digne.",who:["tondelier","glucksmann","roussel"]}
 ],
 pc:[
-  {t:"Durcir asile et expulsions",who:["lepen","philippe","attal"],
+  {t:"Durcir asile et expulsions",who:["lepen","philippe","attal","lisnard","zemmour"],
    pro:["Une OQTF qui n'est pas exécutée affaiblit la crédibilité de toute la politique migratoire.",
         "Traiter les demandes hors du territoire décourage les traversées dangereuses.",
         "Le pacte européen va déjà dans le sens de procédures plus rapides aux frontières."],
@@ -1780,7 +1905,9 @@ pos:{
   glucksmann:{s:"Recruter dans la justice et réduire la surpopulation par des peines adaptées et la réinsertion.",m:["Justice et prisons"]},
   tondelier:{s:"Plafonner le nombre de détenus au nombre de places, et recruter 9 000 magistrats en dix ans.",m:["Plafonner le nombre de détenus","Recruter dans la justice"]},
   roussel:{s:"Plus de moyens pour la justice et des prisons plus humaines.",m:["Plan pour la justice et les prisons"]},
-  retailleau:{s:"Rétablir les peines de prison de moins d'un mois.",m:["Rétablir les courtes peines"]}
+  retailleau:{s:"Rétablir les peines de prison de moins d'un mois.",m:["Rétablir les courtes peines"]},
+  lisnard:{s:"Peines planchers pour les récidivistes, majorité pénale à 16 ans, fin des réductions de peine automatiques.",m:["Peines planchers et fin des réductions automatiques", "Majorité pénale à 16 ans"]},
+  zemmour:{s:"Peines minimales obligatoires.",m:["Peines planchers"]}
 },
 how:[
   ["Les prisons françaises comptent plus de 90 000 détenus en septembre 2026 pour environ 63 300 places, soit un taux d'occupation de 142 % ; il dépasse 175 % dans les maisons d'arrêt, où sont les courtes peines et les personnes en attente de jugement. Près de 8 000 détenus dorment sur un matelas au sol.",["prison","prison2"]],
@@ -1793,13 +1920,13 @@ world:[
   ["États-Unis","Peines minimales obligatoires généralisées depuis les années 1980 : le taux d'incarcération y est le plus élevé au monde, sans baisse proportionnelle de la récidive."]
 ],
 appr:[
-  {t:"Sévérité et certitude de la peine",d:"Peines minimales, pas d'aménagement, plus de places.",who:["lepen","attal","philippe"]},
-  {t:"Sanction rapide dès le premier délit",d:"Courtes peines exécutées tout de suite.",who:["philippe"]},
+  {t:"Sévérité et certitude de la peine",d:"Peines minimales, pas d'aménagement, plus de places.",who:["lepen","attal","philippe","lisnard","zemmour"]},
+  {t:"Sanction rapide dès le premier délit",d:"Courtes peines exécutées tout de suite.",who:["philippe","lisnard"]},
   {t:"Réguler la population carcérale",d:"Plafond de détenus, alternatives à la prison, réinsertion.",who:["tondelier","glucksmann"]},
-  {t:"Plus de moyens pour la justice",d:"Magistrats, greffiers, délais plus courts.",who:["tondelier","lepen","glucksmann","roussel"]}
+  {t:"Plus de moyens pour la justice",d:"Magistrats, greffiers, délais plus courts.",who:["tondelier","lepen","glucksmann","roussel","lisnard"]}
 ],
 pc:[
-  {t:"Peines planchers et fin des aménagements",who:["lepen","philippe","attal"],
+  {t:"Peines planchers et fin des aménagements",who:["lepen","philippe","attal","lisnard","zemmour"],
    pro:["La peine prononcée serait la peine exécutée : plus lisible pour les victimes et la société.",
         "Une sanction certaine dissuade davantage qu'une sanction lourde mais incertaine.",
         "Elle répond à un sentiment d'impunité très répandu."],
@@ -1823,7 +1950,8 @@ pos:{
   melenchon:{s:"Police de proximité, récépissé de contrôle d'identité, interdiction des LBD et tasers, abrogation de la loi de 2017 sur le refus d'obtempérer.",m:["Police de proximité","Récépissé de contrôle d'identité","Interdire tasers et LBD","Abroger la loi sur le refus d'obtempérer"]},
   glucksmann:{s:"Police de proximité et équipes mobiles avec éducateurs dans les quartiers.",m:["Police de proximité","Équipes d'intervention rapide"]},
   tondelier:{s:"Police de proximité sans contrôles d'identité aléatoires, et contrôle de la police confié à un organisme indépendant.",m:["Police de proximité, sans contrôles aléatoires","Contrôler la police autrement"]},
-  roussel:{s:"Refonder la police et tolérance zéro pour le racisme dans ses rangs.",m:["Refonder la police"]}
+  roussel:{s:"Refonder la police et tolérance zéro pour le racisme dans ses rangs.",m:["Refonder la police"]},
+  lisnard:{s:"Polices municipales armées avec des pouvoirs de police judiciaire, policiers nationaux sur le terrain au moins la moitié du temps.",m:["Polices municipales renforcées"]}
 },
 how:[
   "Police et gendarmerie comptent environ 250 000 agents. La police de proximité, créée en 1998, a été supprimée en 2003 au profit d'unités d'intervention ; plusieurs dispositifs de quartier l'ont depuis partiellement relancée.",
@@ -1863,7 +1991,8 @@ pos:{
   tondelier:{s:"Légaliser production, vente et consommation de cannabis, encadrées par l'État.",m:["Légaliser le cannabis"]},
   lepen:{s:"Tolérance zéro sur les stupéfiants et refus de la légalisation.",m:["Fermeté sur les drogues et l'islamisme"]},
   philippe:{s:"Un « état d'urgence narco » avec des moyens d'exception, et les grands trafiquants traités comme des terroristes.",m:["État d'urgence « narco »"]},
-  glucksmann:{s:"Plus d'enquêteurs, un renseignement criminel national, et la lutte contre le blanchiment renforcée.",m:["Contre le narcotrafic"]}
+  glucksmann:{s:"Plus d'enquêteurs, un renseignement criminel national, et la lutte contre le blanchiment renforcée.",m:["Contre le narcotrafic"]},
+  lisnard:{s:"Cellules anti-stupéfiants sous l'autorité des préfets et confiscations ciblées.",m:["Narcotrafic et islamisme"]}
 },
 how:[
   "La France a l'une des législations les plus sévères d'Europe sur le cannabis, et l'une des consommations les plus élevées. Depuis 2020, l'usage peut être sanctionné par une amende forfaitaire de 200 €.",
@@ -1878,7 +2007,7 @@ world:[
 ],
 appr:[
   {t:"Légaliser le cannabis",d:"Production et vente encadrées par l'État, argent réorienté vers la prévention.",who:["melenchon","tondelier"]},
-  {t:"Moyens d'exception contre les réseaux",d:"Procédures proches de l'antiterrorisme, renseignement, saisie des avoirs.",who:["philippe","glucksmann"]},
+  {t:"Moyens d'exception contre les réseaux",d:"Procédures proches de l'antiterrorisme, renseignement, saisie des avoirs.",who:["philippe","glucksmann","lisnard"]},
   {t:"Tolérance zéro",d:"Sanctionner aussi les consommateurs pour assécher la demande.",who:["lepen"]}
 ],
 pc:[
@@ -1889,7 +2018,7 @@ pc:[
    con:["Les réseaux se reportent sur la cocaïne et les drogues de synthèse.",
         "Le cannabis est nocif pour le cerveau des adolescents ; la légalisation peut le banaliser.",
         "Un marché noir moins cher peut subsister à côté du marché légal."]},
-  {t:"Durcir la répression",who:["lepen","philippe"],
+  {t:"Durcir la répression",who:["lepen","philippe","lisnard"],
    pro:["Les violences liées au trafic menacent des quartiers entiers.",
         "Frapper les patrimoines des trafiquants touche le cœur du système."],
    con:["Des décennies de répression n'ont pas fait baisser la consommation en France.",
@@ -1948,7 +2077,8 @@ pos:{
   attal:{s:"Une journée référendaire chaque année, avec des questions préparées avec les partis et les syndicats.",m:["Une journée référendaire chaque année"]},
   roussel:{s:"Des citoyens associés à l'écriture des lois.",m:["Participation citoyenne"]},
   retailleau:{s:"Un référendum ouvert à tout le domaine de la loi, et un RIP à 2,4 millions de signatures.",m:["Élargir le référendum"]},
-  villepin:{s:"Des référendums réguliers.",m:["Des référendums réguliers"]}
+  villepin:{s:"Des référendums réguliers.",m:["Des référendums réguliers"]},
+  lisnard:{s:"Un référendum d'initiative populaire inspiré de la Suisse, et des référendums pour débloquer les réformes.",m:["Un vrai référendum d'initiative populaire"]}
 },
 how:[
   ["Depuis 2008, la Constitution prévoit un référendum d'initiative partagée (RIP). Il doit être lancé par 185 parlementaires puis soutenu par environ 4,7 millions d'électeurs en neuf mois. Il n'a jamais abouti : la tentative sur Aéroports de Paris en 2019 a réuni 1,09 million de signatures.",["adp"]],
@@ -1961,11 +2091,11 @@ world:[
 ],
 appr:[
   {t:"RIC large",d:"Proposer, abroger, réviser la Constitution, voire révoquer un élu.",who:["melenchon","lepen"]},
-  {t:"Initiative citoyenne encadrée",d:"Référendums et conventions citoyennes.",who:["glucksmann","roussel"]},
+  {t:"Initiative citoyenne encadrée",d:"Référendums et conventions citoyennes.",who:["glucksmann","roussel","lisnard"]},
   {t:"Référendums réguliers sans initiative citoyenne",d:"Questions fixées par les partis et syndicats.",who:["attal"]}
 ],
 pc:[
-  {t:"Instaurer un RIC",who:["melenchon","lepen","glucksmann"],
+  {t:"Instaurer un RIC",who:["melenchon","lepen","glucksmann","lisnard"],
    pro:["Les citoyens gardent la main entre deux élections.",
         "La révocation oblige les élus à tenir leurs promesses.",
         "La Suisse pratique la démocratie directe depuis longtemps sans chaos."],
@@ -1985,7 +2115,8 @@ pos:{
   glucksmann:{s:"Garder la 5e République mais supprimer le 49.3 et l'article 16, et investir le Premier ministre par un vote.",m:["Fin du 49.3","Moins de pouvoirs exceptionnels"]},
   lepen:{s:"Opposée à une 6e République et à un affaiblissement du président.",m:["RIC et proportionnelle"]},
   attal:{s:"Le président nommerait les directeurs des grandes administrations, et l'administration devrait répondre en deux mois.",m:["Un « spoil system » à la française","Administration plus rapide"]},
-  philippe:{s:"Revoir la justice : composition du Conseil supérieur de la magistrature et autorité du garde des Sceaux sur les procureurs.",m:["Juges plus responsables","Plus d'autorité au garde des Sceaux"]}
+  philippe:{s:"Revoir la justice : composition du Conseil supérieur de la magistrature et autorité du garde des Sceaux sur les procureurs.",m:["Juges plus responsables","Plus d'autorité au garde des Sceaux"]},
+  lisnard:{s:"Garder la 5e République, mais recentrer le président et décentraliser massivement avec des Provinces.",m:["Des Provinces à la place des départements et des régions", "Des lois limitées aux grands principes"]}
 },
 how:[
   "La Constitution de 1958 donne au président un rôle central : il nomme le Premier ministre, peut dissoudre l'Assemblée et recourir au référendum. L'article 49.3 permet au gouvernement de faire adopter un texte sans vote, sauf motion de censure.",
@@ -2047,7 +2178,9 @@ pos:{
   attal:{s:"Poursuivre le soutien, saisir les avoirs russes gelés.",m:["Réarmement et Ukraine"]},
   melenchon:{s:"Une voie diplomatique : cessez-le-feu, retrait des troupes russes et négociations de paix.",m:["Ukraine : une voie diplomatique"]},
   retailleau:{s:"Continuer à soutenir l'Ukraine.",m:["OTAN et soutien à l'Ukraine"]},
-  villepin:{s:"Soutien durable et rapprochement progressif avec l'Union européenne.",m:["Ukraine : soutien durable et adhésion progressive"]}
+  villepin:{s:"Soutien durable et rapprochement progressif avec l'Union européenne.",m:["Ukraine : soutien durable et adhésion progressive"]},
+  lisnard:{s:"La Russie doit être « contrée » ; pas d'aide supplémentaire chiffrée.",m:["Contrer la Russie"]},
+  zemmour:{s:"En 2022 : contre les sanctions visant la Russie et les livraisons d'armes à l'Ukraine.",m:["Quitter le commandement intégré de l'OTAN"]}
 },
 how:[
   "La Russie a envahi l'Ukraine en février 2022. L'aide occidentale prend trois formes : armes et munitions, argent pour faire fonctionner l'État ukrainien, et sanctions contre la Russie.",
@@ -2093,7 +2226,9 @@ pos:{
   melenchon:{s:"Sortir du commandement intégré de l'OTAN puis de l'organisation, refuser l'objectif de 5 % du PIB, conscription citoyenne de 9 mois.",m:["Quitter l'OTAN", "Pas d'armée européenne", "Une conscription citoyenne de 9 mois"]},
   roussel:{s:"Quitter l'OTAN et signer le traité d'interdiction des armes nucléaires.",m:["Quitter l'OTAN","Signer le traité d'interdiction des armes nucléaires"]},
   retailleau:{s:"Défense à 3 % du PIB, maintien dans l'OTAN.",m:["Défense à 3 % du PIB", "OTAN et soutien à l'Ukraine"]},
-  villepin:{s:"Défense à 3,5 % du PIB si l'économie le permet.",m:["Défense à 3,5 % du PIB"]}
+  villepin:{s:"Défense à 3,5 % du PIB si l'économie le permet.",m:["Défense à 3,5 % du PIB"]},
+  lisnard:{s:"Plus de crédits pour tenir un conflit long, sans objectif chiffré en part du PIB.",m:["Plus de crédits pour l'armée"]},
+  zemmour:{s:"En 2022 : quitter le commandement intégré de l'OTAN.",m:["Quitter le commandement intégré de l'OTAN"]}
 },
 how:[
   ["La loi de programmation militaire actualisée en août 2026 prévoit environ 436 Md€ pour les armées sur 2024-2030, soit 36 Md€ de plus que prévu. Le budget 2026 de la mission Défense est d'environ 57 Md€ hors pensions.",["lpm","lpmlcp","pfl26"]],
@@ -2109,7 +2244,7 @@ world:[
 appr:[
   {t:"Réarmer fortement",d:"Plus de budget, de réservistes et de munitions.",who:["philippe","attal","glucksmann"]},
   {t:"Défense européenne commune",d:"Emprunt européen, dissuasion française partagée.",who:["glucksmann","attal"]},
-  {t:"Défense nationale renforcée",d:"Budget en hausse, sans intégration européenne.",who:["lepen"]},
+  {t:"Défense nationale renforcée",d:"Budget en hausse, sans intégration européenne.",who:["lepen","lisnard"]},
   {t:"Sortir de l'OTAN, non-alignement",d:"Indépendance vis-à-vis des États-Unis.",who:["melenchon","roussel"]}
 ],
 pc:[
@@ -2143,7 +2278,9 @@ pos:{
   melenchon:{s:"Rester dans l'UE à ses conditions : renégocier les traités, et désobéir aux règles jugées bloquantes.",m:["Désobéir à certaines règles européennes","Veto contre le libre-échange"]},
   roussel:{s:"Fin de la règle des 3 % de déficit et contrôle démocratique de la Banque centrale européenne.",m:["Fin de la règle des 3 % de déficit"]},
   retailleau:{s:"Une Europe des nations, et une directive « retour » révisée.",m:["Une Europe des nations"]},
-  villepin:{s:"Une Europe en trois cercles d'intégration.",m:["Une Europe des trois cercles"]}
+  villepin:{s:"Une Europe en trois cercles d'intégration.",m:["Une Europe des trois cercles"]},
+  lisnard:{s:"Rester et renforcer l'UE par des projets communs, mais primauté du droit français sur l'immigration et dérogation sur l'asile comme le Danemark.",m:["Rester dans l'UE, mais la réformer", "Un bras de fer avec la CEDH"]},
+  zemmour:{s:"Faire primer les nouvelles lois françaises sur le droit européen, sortir de la CEDH.",m:["Primauté des lois françaises"]}
 },
 how:[
   "L'UE décide surtout de deux façons : à la majorité qualifiée (55 % des pays représentant 65 % de la population) pour la plupart des sujets, et à l'unanimité pour les impôts, la politique étrangère ou l'élargissement. Le droit européen prime sur les lois nationales, ce que la Cour de justice fait respecter.",
@@ -2158,7 +2295,7 @@ world:[
 appr:[
   {t:"Plus d'Europe, vers le fédéralisme",d:"Moins d'unanimité, plus de budget commun, institutions renforcées.",who:["attal","glucksmann","tondelier"]},
   {t:"Approfondir le marché commun",d:"Marché unique achevé et protection face à la Chine.",who:["philippe","attal"]},
-  {t:"Primauté nationale",d:"Constitution au-dessus du droit européen, contribution réduite.",who:["lepen"]},
+  {t:"Primauté nationale",d:"Constitution au-dessus du droit européen, contribution réduite.",who:["lepen","zemmour"]},
   {t:"Désobéir et renégocier",d:"Cesser d'appliquer certaines règles pendant la renégociation.",who:["melenchon","roussel"]}
 ],
 pc:[
@@ -2167,7 +2304,7 @@ pc:[
         "L'unanimité permet à un seul pays de tout bloquer."],
    con:["Les citoyens se sentent loin des institutions européennes, et un traité doit être ratifié par tous les pays.",
         "Un budget commun plus gros suppose de nouveaux impôts européens ou plus de contributions nationales."]},
-  {t:"Reprendre des pouvoirs ou désobéir",who:["lepen","melenchon"],
+  {t:"Reprendre des pouvoirs ou désobéir",who:["lepen","melenchon","zemmour"],
    pro:["Un vote national ne doit pas être bloqué par des règles décidées ailleurs.",
         "La France pèse assez lourd pour forcer une renégociation.",
         "D'autres pays ont déjà dépassé les règles budgétaires sans être exclus."],
@@ -2190,7 +2327,9 @@ pos:{
   glucksmann:{s:"Financer l'hôpital autrement que par la tarification à l'acte, et faire de la santé mentale des jeunes une priorité.",m:["Fin de la tarification à l'acte","Santé mentale des jeunes"]},
   roussel:{s:"Un plan pour l'hôpital public et une loi-cadre sur la psychiatrie.",m:["Plan pour l'hôpital et la psychiatrie"]},
   attal:{s:"Un assistant médical fondé sur l'IA pour chaque Français.",m:["Un assistant médical IA pour tous"]},
-  philippe:{s:"Stabiliser les dépenses en misant sur la prévention et la technologie.",m:["Stabiliser les dépenses de santé"]}
+  philippe:{s:"Stabiliser les dépenses en misant sur la prévention et la technologie.",m:["Stabiliser les dépenses de santé"]},
+  lisnard:{s:"Supprimer les ARS, mieux rembourser dans les déserts médicaux, doubler les étudiants en médecine.",m:["Supprimer les ARS", "Mieux rembourser dans les déserts médicaux", "Doubler les étudiants en médecine"]},
+  zemmour:{s:"En 2022 : rétablir les gardes obligatoires des généralistes.",m:["Rétablir les gardes obligatoires"]}
 },
 how:[
   ["Environ 6,4 millions de personnes n'avaient pas de médecin traitant début 2026. Le nombre de médecins augmente de nouveau, mais celui des généralistes reste sous son niveau de 2012, et beaucoup partent à la retraite.",["mt"]],
@@ -2205,7 +2344,7 @@ world:[
 appr:[
   {t:"Investir massivement à l'hôpital",d:"Plans d'urgence, arrêt des fermetures.",who:["lepen","melenchon","roussel"]},
   {t:"Médecins salariés en centres de santé",d:"L'État ou les collectivités embauchent là où il manque des médecins.",who:["tondelier"]},
-  {t:"Inciter à l'installation",d:"Aides financières et maisons de santé.",who:["lepen"]},
+  {t:"Inciter à l'installation",d:"Aides financières et maisons de santé.",who:["lepen","lisnard"]},
   {t:"Mieux dépenser",d:"Prévention, technologie, financement réformé.",who:["philippe","attal","glucksmann"]}
 ],
 pc:[
@@ -2341,10 +2480,11 @@ pos:{
   tondelier:{s:"+15 % en cinq ans.",m:["Enseignants +15 % en cinq ans"]},
   glucksmann:{s:"+10 % pour tous, jusqu'à +25 % avec la carrière, pour environ 6 Md€.",m:["Enseignants : +10 %, jusqu'à +25 %"]},
   attal:{s:"+200 à 500 € net par mois en milieu de carrière.",m:["Professeurs : +200 à 500 € net"]},
-  lepen:{s:"Mieux payer, sans hausse chiffrée, et suppression du « Pacte enseignant ».",m:["Enseignants : pas de hausse chiffrée"]}
+  lepen:{s:"Mieux payer, sans hausse chiffrée, et suppression du « Pacte enseignant ».",m:["Enseignants : pas de hausse chiffrée"]},
+  lisnard:{s:"+20 % en cinq ans, en échange de plus de présence et d'évaluations.",m:["+20 % pour les enseignants"]}
 },
 scale:{label:"Hausse de salaire proposée",min:0,max:25,step:5,unit:" %",
-  pts:{glucksmann:10,tondelier:15,philippe:20},
+  pts:{glucksmann:10,tondelier:15,philippe:20,lisnard:20},
   offLabel:"Autre forme",off:{attal:"+200 à 500 € net en milieu de carrière.",lepen:"Pas de hausse chiffrée."}},
 how:[
   ["Un enseignant gagne en moyenne environ 2 900 € net par mois, de 2 680 € pour un professeur des écoles à 3 930 € pour un agrégé.",["pss"]],
@@ -2357,12 +2497,12 @@ world:[
   ["Moyenne OCDE","Les salaires de début ont progressé de 14 à 17 % en dix ans, contre 8 % en France."]
 ],
 appr:[
-  {t:"Hausse générale en pourcentage",d:"Tous les enseignants augmentés.",who:["glucksmann","tondelier","philippe"]},
+  {t:"Hausse générale en pourcentage",d:"Tous les enseignants augmentés.",who:["glucksmann","tondelier","philippe","lisnard"]},
   {t:"Hausse ciblée sur le milieu de carrière",d:"Là où l'écart avec l'OCDE est le plus grand.",who:["attal"]},
   {t:"Payer davantage pour des missions en plus",d:"Pacte enseignant, ou réforme non chiffrée.",who:["lepen"]}
 ],
 pc:[
-  {t:"Augmenter fortement les salaires",who:["glucksmann","tondelier","philippe"],
+  {t:"Augmenter fortement les salaires",who:["glucksmann","tondelier","philippe","lisnard"],
    pro:["Le métier attire moins : de nombreux postes restent vacants aux concours.",
         "Un salaire plus élevé aide à garder les enseignants expérimentés."],
    con:["Chaque point de hausse coûte environ 600 M€ par an pour l'ensemble des enseignants.",
@@ -2418,7 +2558,9 @@ pos:{
   philippe:{s:"Chefs d'établissement libres de leurs méthodes et de recruter, journées plus courtes et soutien scolaire pour tous.",m:["Des chefs d'établissement « patrons »","Journées plus courtes, vacances d'été raccourcies","Soutien scolaire pour tous"]},
   glucksmann:{s:"Intégrer le privé sous contrat à la carte scolaire pour plus de mixité, et éducation aux médias.",m:["Le privé dans la carte scolaire","Éducation aux médias"]},
   melenchon:{s:"École réellement gratuite et scolarité obligatoire jusqu'à 18 ans.",m:["École réellement gratuite","Scolarité obligatoire jusqu'à 18 ans"]},
-  roussel:{s:"Faire du harcèlement scolaire une grande cause nationale, repas à 1 €.",m:["Harcèlement scolaire, grande cause nationale","Repas à 1 €"]}
+  roussel:{s:"Faire du harcèlement scolaire une grande cause nationale, repas à 1 €.",m:["Harcèlement scolaire, grande cause nationale","Repas à 1 €"]},
+  lisnard:{s:"Fin de la carte scolaire, chèque-éducation et examen d'entrée au collège.",m:["Supprimer la carte scolaire", "Un certificat pour entrer au collège"]},
+  zemmour:{s:"En 2022 : uniforme, et allocations suspendues pour les parents d'élèves perturbateurs.",m:["Uniforme et autorité"]}
 },
 how:[
   "Les évaluations internationales (PISA, TIMSS) placent la France sous la moyenne en mathématiques, avec l'un des liens les plus forts entre l'origine sociale et les résultats.",
@@ -2432,10 +2574,10 @@ world:[
   ["Australie","Réseaux sociaux interdits aux moins de 16 ans depuis fin 2025."]
 ],
 appr:[
-  {t:"Exigence et autorité",d:"Fondamentaux, examens, sanctions, groupes de niveau.",who:["attal","lepen","philippe"]},
+  {t:"Exigence et autorité",d:"Fondamentaux, examens, sanctions, groupes de niveau.",who:["attal","lepen","philippe","lisnard","zemmour"]},
   {t:"Orientation plus précoce",d:"Fin du collège unique, apprentissage plus tôt.",who:["lepen"]},
   {t:"Mixité et gratuité",d:"Réduire les inégalités sociales entre établissements.",who:["glucksmann","melenchon","roussel"]},
-  {t:"Autonomie des établissements",d:"Les chefs d'établissement décident davantage.",who:["philippe"]}
+  {t:"Autonomie des établissements",d:"Les chefs d'établissement décident davantage.",who:["philippe","lisnard"]}
 ],
 pc:[
   {t:"Groupes de niveau et orientation précoce",who:["attal","lepen"],
@@ -2688,7 +2830,7 @@ app.addEventListener("click",e=>{
 
 // GitHub Pages laisse le navigateur garder la page 10 minutes en cache : on vérifie en ligne
 // si une version plus récente existe et, si oui, on recharge une seule fois.
-const BUILD="2026-11-24a";
+const BUILD="2026-12-07a";
 function fresh(){
   if(!/^https?:$/.test(location.protocol))return;
   fetch(location.pathname,{cache:"reload"}).then(r=>r.ok?r.text():"").then(t=>{
